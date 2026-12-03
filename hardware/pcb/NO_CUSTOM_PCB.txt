@@ -1,0 +1,8 @@
+PINSIGHT HARDWARE REV A — NO CUSTOM PCB
+
+This revision intentionally uses off-the-shelf ESP32 DevKit V1 boards and hand-wired 5x7 cm perfboard. There is no custom PCB layout, schematic project, or Gerber output to provide for this revision.
+
+Fabricate dashboard selection (only if the final build still uses this architecture):
+“My project has no custom PCB (perfboard, hand wiring or only off-the-shelf boards)”.
+
+If a custom PCB is designed later, add the editable schematic, editable PCB layout, and Gerber fabrication files in this folder. Do not select the no-PCB explanation if the final build changes to include a custom PCB.

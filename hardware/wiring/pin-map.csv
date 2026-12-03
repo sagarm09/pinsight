@@ -1,0 +1,9 @@
+Connection,ESP32 DevKit V1,Module,Notes
+I2C SDA,GPIO21,MPU6050 SDA and OLED SDA,Shared I2C data line
+I2C SCL,GPIO22,MPU6050 SCL and OLED SCL,Shared I2C clock line
+3V3,3V3,MPU6050 VCC and OLED VCC,Use 3.3 V logic supply
+Ground,GND,MPU6050 GND OLED GND and button ground,Common ground
+Mark button,GPIO32,One side of momentary switch,Other side of switch to GND; internal pull-up enabled
+Clear button,GPIO33,One side of momentary switch,Other side of switch to GND; internal pull-up enabled
+Power,Micro-USB 5 V input,ESP32 DevKit V1,Use regulated 5 V USB supply or power bank; no bare cell connection
+BLE,Integrated radio,Phone/browser host,Host phone supplies camera screen GPS and internet connection

@@ -1,0 +1,40 @@
+PINSIGHT REV A FIRMWARE — BUILD AND FLASH NOTES
+
+Status: source supplied; NOT compiled, flashed, or bench-tested on physical hardware yet.
+
+Hardware per pod:
+- ESP32-WROOM-32 DevKit V1, 30-pin Micro-USB variant
+- GY-521 MPU6050 on I2C
+- 0.96-inch SSD1306 I2C OLED at address 0x3C
+- MARK button from GPIO32 to GND
+- CLEAR button from GPIO33 to GND
+- 5V Micro-USB power to the development board
+
+Pin map:
+- SDA: GPIO21
+- SCL: GPIO22
+- MPU6050 address: 0x68
+- OLED address: 0x3C
+- MARK: GPIO32, INPUT_PULLUP
+- CLEAR: GPIO33, INPUT_PULLUP
+- Power: regulated 5V USB into the DevKit Micro-USB connector
+- I2C modules use the board's 3V3 output and common GND. Confirm the exact module pin labels before wiring.
+
+Build with PlatformIO:
+1. Install PlatformIO Core or the PlatformIO extension in VS Code.
+2. Open this folder as the PlatformIO project.
+3. Connect one ESP32 DevKit with a known-good Micro-USB data cable.
+4. Build Observer A: pio run -e observer_a
+5. Build Observer B: pio run -e observer_b
+6. Upload one environment at a time with: pio run -e observer_a -t upload
+   or: pio run -e observer_b -t upload
+7. Open the serial monitor at 115200 baud to inspect startup and event messages.
+
+Libraries are declared in platformio.ini and are fetched by PlatformIO.
+
+Important limits:
+- The MPU6050 is a 6-axis accelerometer/gyroscope and has no magnetometer. This code estimates static pitch/roll only; it cannot give compass heading, absolute geographic bearing, range, or exact landmark coordinates.
+- The ESP32 BLE service exposes local MARK/CLEAR and tilt telemetry notifications to a connected phone/browser BLE central. A separate phone application/backend bridge is still needed for cross-device sharing.
+- The phone is the host for camera, map/GPS, display and internet functions.
+- Do not connect a bare lithium cell directly to the ESP32. Use a regulated, protected 5V USB source for bench tests.
+- The code has not been compiled or tested yet. Resolve any library/API issues and document the actual test results before claiming it works.

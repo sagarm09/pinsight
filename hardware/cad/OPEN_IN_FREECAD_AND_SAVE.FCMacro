@@ -1,0 +1,18 @@
+# Run this macro in FreeCAD after placing PinSight_Paired_Controllers.step
+# next to this macro. It imports the STEP assembly and saves a native FCStd
+# document so the Fabricate repository can include both STEP and FCStd.
+import FreeCAD as App
+import ImportGui
+import os
+
+here = os.path.dirname(os.path.abspath(__file__))
+step_path = os.path.join(here, "PinSight_Paired_Controllers.step")
+fcstd_path = os.path.join(here, "PinSight_Paired_Controllers.FCStd")
+if not os.path.exists(step_path):
+    raise RuntimeError("STEP file not found: " + step_path)
+
+doc = App.newDocument("PinSight_Paired_Controllers")
+ImportGui.insert(step_path, doc.Name)
+doc.recompute()
+doc.saveAs(fcstd_path)
+print("Saved native FreeCAD document: " + fcstd_path)
