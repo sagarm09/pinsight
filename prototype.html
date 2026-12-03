@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#080d13" />
+<title>PinSight 2.0 — Shared Landmark Engineering Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080d13;--panel:#101820;--panel2:#121d27;--line:#23313d;--muted:#8b9ba8;--text:#eaf3f5;--mint:#73f3c5;--mint2:#35cba1;--blue:#6ca9ff;--orange:#ffb66c;--red:#ff6478;--mono:'DM Mono',ui-monospace,monospace;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:radial-gradient(ellipse at 40% -15%,#182b36 0%,var(--bg) 54%);color:var(--text);font-family:var(--sans);min-height:100%;font-size:13px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.app{max-width:1680px;margin:auto;padding:18px 22px 28px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 2px 18px;border-bottom:1px solid #1b2933}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#8affd5,#2dbd96);color:#062117;box-shadow:0 0 28px #47e5ae25}.brand-icon svg{width:24px;height:24px}.brand h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.8px}.brand h1 span{color:var(--mint)}.subtitle{font-size:10px;color:#8ca0ab;letter-spacing:1.45px;text-transform:uppercase;margin-top:4px}.top-right{display:flex;align-items:center;gap:10px}.pill{display:flex;align-items:center;gap:7px;border:1px solid #284438;background:#10251f;border-radius:100px;padding:7px 11px;font:10px var(--mono);letter-spacing:.5px;color:#9cf8d5}.dot{width:6px;height:6px;background:var(--mint);border-radius:50%;box-shadow:0 0 10px var(--mint)}.version{font:10px var(--mono);color:#71818e;border:1px solid var(--line);padding:7px 9px;border-radius:8px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:18px 2px 16px}.eyebrow{color:var(--mint);font:10px var(--mono);letter-spacing:1.8px;text-transform:uppercase;margin-bottom:7px}.hero h2{margin:0;font-size:clamp(23px,3vw,34px);letter-spacing:-1.4px;line-height:1.1}.hero h2 em{font-style:normal;color:var(--mint)}.hero p{color:#91a2ad;max-width:660px;line-height:1.6;margin:8px 0 0;font-size:12px}.hero-actions{display:flex;gap:8px;flex-shrink:0}.btn{border:1px solid #31414e;border-radius:9px;padding:10px 13px;color:#d9e6eb;background:#15212b;font-size:11px;font-weight:700;transition:.18s}.btn:hover{border-color:#5c7d89;transform:translateY(-1px)}.btn.primary{background:var(--mint);border-color:var(--mint);color:#07251b}.btn.primary:hover{background:#9ff9dc}.btn.danger{border-color:#633a44;color:#ff9dac;background:#24141a}.btn.small{padding:7px 9px;font-size:10px}.workspace{display:grid;grid-template-columns:255px minmax(360px,1fr) 275px;gap:12px;align-items:stretch}.panel{border:1px solid var(--line);border-radius:14px;background:linear-gradient(155deg,#121d27f7,#0d151df7);overflow:hidden;min-width:0;box-shadow:0 12px 34px #00000012}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 12px;border-bottom:1px solid #23313a}.panel-head h3{font-size:12px;margin:0;font-weight:800;letter-spacing:.1px;display:flex;align-items:center;gap:8px}.panel-head h3 svg{width:15px;height:15px;color:var(--mint)}.number{font:10px var(--mono);color:#7f929e}.panel-body{padding:13px 14px}.section-label{font:9px var(--mono);letter-spacing:1.35px;color:#80929e;text-transform:uppercase;margin:0 0 10px}.control{margin-bottom:16px}.control:last-child{margin-bottom:0}.control-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.control-top label{font-size:11px;color:#d8e4e9;font-weight:650}.value{font:10px var(--mono);color:var(--mint);background:#102720;border:1px solid #214537;padding:4px 6px;border-radius:5px;white-space:nowrap}.hint{font-size:10px;color:#71838f;line-height:1.45;margin-top:6px}.dual{display:grid;grid-template-columns:1fr 1fr;gap:8px}.range{width:100%;appearance:none;height:4px;border-radius:10px;background:#2a3944;outline:none;display:block}.range::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--mint);border:2px solid #0c171c;box-shadow:0 0 0 2px #4be4b455}.range::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--mint);border:2px solid #0c171c;box-shadow:0 0 0 2px #4be4b455}.mini-stat{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;padding:8px 0;border-bottom:1px solid #202e38}.mini-stat:last-child{border-bottom:0}.mini-stat span{color:#8798a4}.mini-stat strong{font:10px var(--mono);color:#e0e9ec;text-align:right}.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #202e38;gap:10px}.toggle-row:last-child{border-bottom:0}.toggle-info{min-width:0}.toggle-info strong{display:block;font-size:11px}.toggle-info small{display:block;color:#738693;font-size:9px;margin-top:3px;line-height:1.4}.switch{position:relative;width:32px;height:18px;border-radius:20px;border:1px solid #41515a;background:#27343d;flex:0 0 auto;transition:.2s}.switch:after{content:'';position:absolute;width:12px;height:12px;border-radius:50%;background:#96a4ac;top:2px;left:2px;transition:.2s}.switch.on{background:#174f3d;border-color:#379a74}.switch.on:after{left:16px;background:var(--mint)}.scene-panel{display:flex;flex-direction:column;min-height:520px}.scene-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #23313a}.scene-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12px}.live-tag{display:flex;align-items:center;gap:6px;color:#a5f6d6;font:9px var(--mono);border:1px solid #245440;border-radius:5px;background:#0f251e;padding:5px 7px}.scene-toolbar{display:flex;gap:5px}.icon-btn{display:grid;place-items:center;border:1px solid #2b3a44;border-radius:7px;width:28px;height:27px;background:#111c25;color:#9db0bb}.icon-btn:hover{color:var(--mint);border-color:#517769}.icon-btn svg{width:14px;height:14px}.scene-wrap{position:relative;flex:1;min-height:410px;background:#0a1219;overflow:hidden}.scene-wrap canvas{display:block;width:100%;height:100%;outline:none}.scene-overlay{position:absolute;inset:0;pointer-events:none;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#07101873,transparent 24%,transparent 70%,#07101875)}.overlay-top,.overlay-bottom{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.hud-chip{font:9px var(--mono);letter-spacing:.4px;color:#d0dfe5;background:#0a141bc9;border:1px solid #35454fc7;border-radius:6px;padding:7px 8px;backdrop-filter:blur(8px)}.hud-chip .mint{color:var(--mint)}.axis-legend{display:flex;gap:10px;font:9px var(--mono);color:#a1b3be}.legend-line{display:inline-block;width:15px;height:2px;vertical-align:middle;margin-right:5px}.legend-line.a{background:#72f0c2}.legend-line.b{background:#72aaff}.legend-line.r{background:#ff667b}.scene-caption{position:absolute;left:14px;bottom:13px;color:#9fb2bc;font-size:9px;background:#071018ab;padding:7px 9px;border-radius:6px;border:1px solid #34434d8c;pointer-events:none;max-width:70%}.scene-footer{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #24323c}.scene-metric{padding:11px 13px;border-right:1px solid #24323c;min-width:0}.scene-metric:last-child{border:0}.scene-metric label{display:block;font:9px var(--mono);text-transform:uppercase;letter-spacing:.8px;color:#718590;margin-bottom:5px}.scene-metric strong{display:block;font-size:15px;letter-spacing:-.4px;font-weight:700}.scene-metric small{display:block;color:#84949f;font-size:9px;margin-top:3px;white-space:nowrap}.views{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.view-card{border:1px solid var(--line);border-radius:13px;background:#101820;overflow:hidden;min-width:0}.view-head{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-bottom:1px solid #24313a}.view-head strong{font-size:11px}.view-head span{font:9px var(--mono);color:#83939f}.scope-area{padding:14px;display:flex;align-items:center;gap:13px}.scope{width:140px;height:140px;border-radius:50%;border:2px solid #3a594f;box-shadow:0 0 0 5px #101a20,0 0 24px #4ee8b318;position:relative;overflow:hidden;flex:0 0 auto;background:linear-gradient(#7eafba 0%,#a7cad0 46%,#506e63 47%,#263f39 100%)}.scope:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 22%,#dceef0aa,transparent 45%),linear-gradient(0deg,#0a15114a,transparent 55%)}.mountain-art{position:absolute;inset:0;width:100%;height:100%}.crosshair{position:absolute;top:50%;left:50%;width:38px;height:38px;transform:translate(-50%,-50%);opacity:.76}.crosshair:before,.crosshair:after{content:'';position:absolute;background:#86f5cc}.crosshair:before{width:1px;height:100%;left:50%}.crosshair:after{height:1px;width:100%;top:50%}.pin-mark{position:absolute;left:50%;top:44%;width:16px;height:22px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 5px #0009);transition:left .12s,top .12s}.pin-mark svg{width:100%;height:100%;display:block}.pin-mark.off{display:none}.scope-reticle{position:absolute;inset:7px;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}.scope-info{flex:1;min-width:0}.scope-info .big{font-size:12px;font-weight:800;margin-bottom:5px}.scope-info p{font-size:10px;line-height:1.5;color:#899ba7;margin:0 0 9px}.scope-info .readout{font:9px var(--mono);line-height:1.8;color:#a0b5bc}.scope-info .readout b{color:var(--mint);font-weight:500}.view-foot{display:flex;justify-content:space-between;gap:8px;padding:8px 13px;background:#0d151c;border-top:1px solid #22303a;color:#82949f;font:9px var(--mono)}.view-foot b{color:#c8d8df;font-weight:500}.lab-notice{border:1px solid #56472f;background:#211d15;color:#dec698;border-radius:9px;padding:10px;line-height:1.5;font-size:10px}.lab-notice b{color:#f6d8a0}.right-section{margin-bottom:17px}.right-section:last-child{margin:0}.sim-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.sim-buttons .btn{font-size:10px;padding:9px 7px}.progress-track{height:5px;border-radius:9px;background:#28353d;overflow:hidden;margin-top:9px}.progress-fill{height:100%;width:100%;background:linear-gradient(90deg,#45d9ad,#9effd9);transition:width .25s}.target-status{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700}.status-lamp{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 11px #73f3c58c}.status-lamp.warn{background:var(--orange);box-shadow:0 0 11px #ffb66c70}.status-lamp.off{background:var(--red);box-shadow:0 0 11px #ff647870}.event-log{font:9px/1.75 var(--mono);color:#8ca1ac;background:#091117;border:1px solid #202d36;border-radius:8px;padding:9px;max-height:106px;overflow:auto}.event-log .ok{color:#7ce9bf}.event-log .warn{color:#ffc07e}.event-log .bad{color:#ff8191}.lower-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:12px}.lower-card{border:1px solid var(--line);border-radius:13px;background:#101820;padding:14px}.lower-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.lower-title h3{margin:0;font-size:12px}.lower-title span{font:9px var(--mono);color:#718590}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.flow-step{position:relative;text-align:center;padding:10px 6px;background:#0c151b;border:1px solid #22323b;border-radius:8px}.flow-step .n{width:23px;height:23px;border-radius:50%;background:#15382c;border:1px solid #35765c;color:var(--mint);display:grid;place-items:center;font:10px var(--mono);margin:0 auto 7px}.flow-step strong{font-size:10px;display:block}.flow-step small{display:block;font-size:9px;color:#81929d;margin-top:4px;line-height:1.45}.flow-step:not(:last-child):after{content:'›';position:absolute;right:-8px;top:34%;color:#55766d;z-index:2;font-size:19px}.notes{font-size:10px;color:#92a3ad;line-height:1.6}.notes strong{color:#dce8ec}.notes ul{padding-left:17px;margin:7px 0}.footer{margin-top:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#60717d;font:9px var(--mono);padding:0 3px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d5ffef;color:#083523;font-weight:800;font-size:11px;padding:10px 15px;border-radius:9px;box-shadow:0 10px 40px #0006;transition:.24s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{display:none;position:fixed;inset:0;background:#02070bd9;z-index:40;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{max-width:600px;width:100%;max-height:85vh;overflow:auto;border:1px solid #2b414d;border-radius:15px;background:#101a22;padding:20px;box-shadow:0 30px 100px #0008}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.modal-head h3{margin:0;font-size:17px}.modal p,.modal li{color:#9eafb9;font-size:12px;line-height:1.65}.modal pre{white-space:pre-wrap;word-break:break-word;background:#081015;border:1px solid #25343e;border-radius:8px;padding:12px;color:#a6f3d5;font:10px/1.6 var(--mono)}.close{border:1px solid #344650;border-radius:7px;background:#17232c;color:#c8d7df;padding:7px 9px}.kbd{font:9px var(--mono);border:1px solid #41515b;border-radius:4px;padding:2px 5px;color:#c5d5dc}
+@media(max-width:1250px){.workspace{grid-template-columns:230px minmax(340px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0}.right-panel .panel-head{grid-column:1/-1}.right-panel .panel-body{border-right:1px solid #23313a}.right-panel .panel-body:last-child{border:0}.scene-panel{min-height:490px}.scope{width:125px;height:125px}}
+@media(max-width:850px){.app{padding:12px}.topbar{align-items:flex-start}.top-right{flex-direction:column;align-items:flex-end}.hero{align-items:flex-start;flex-direction:column}.hero-actions{width:100%}.hero-actions .btn{flex:1}.workspace{grid-template-columns:1fr}.left-panel{order:2}.scene-panel{order:1;min-height:430px}.right-panel{order:3;grid-column:auto}.right-panel{display:block}.right-panel .panel-body{border-right:0}.views{grid-template-columns:1fr}.scope-area{justify-content:flex-start}.lower-grid{grid-template-columns:1fr}.scene-wrap{min-height:330px}.scene-footer{grid-template-columns:repeat(2,1fr)}.scene-metric:nth-child(2){border-right:0}.scene-metric:nth-child(-n+2){border-bottom:1px solid #24323c}}
+@media(max-width:480px){.brand h1{font-size:16px}.subtitle{font-size:8px}.version{display:none}.scene-toolbar{display:none}.scope{width:112px;height:112px}.scope-area{gap:10px;padding:10px}.scope-info p{font-size:9px}.flow{grid-template-columns:repeat(2,1fr)}.flow-step:after{display:none!important}.scene-caption{max-width:86%}}
+
+/* PinSight 2.0 workbench */
+.workbench{margin:18px 0 22px;border:1px solid #263943;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#111e27f7,#0a131bf7);box-shadow:0 20px 50px #0003}
+.workbench-head{padding:20px 20px 15px;border-bottom:1px solid #25343e;display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap}.workbench-head h2{font-size:clamp(21px,2.5vw,29px);margin:0;letter-spacing:-.9px}.workbench-head p{color:#8da0ac;line-height:1.55;margin:7px 0 0;max-width:780px;font-size:11px}.phase-nav{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid #22323c;flex-wrap:wrap;background:#0d171f}.phase-tab{background:#101c25;color:#91a5b0;border:1px solid #2b3b46;border-radius:8px;padding:10px 13px;font:10px var(--mono);cursor:pointer}.phase-tab.active{color:#08251b;background:var(--mint);border-color:var(--mint);font-weight:700}.phase-panel{padding:16px;display:none}.phase-panel.active{display:block}.module-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:12px}.lab-card{border:1px solid #273842;border-radius:12px;background:#0d171f;padding:15px;min-width:0}.lab-card h3{font-size:13px;margin:0 0 7px;display:flex;align-items:center;gap:8px}.lab-card h3 .phase-num{font:10px var(--mono);color:var(--mint)}.lab-card>p{color:#81939f;font-size:10px;line-height:1.6;margin:0 0 14px}.lab-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lab-field{display:flex;flex-direction:column;gap:6px;min-width:0}.lab-field.full{grid-column:1/-1}.lab-field label{font-size:10px;color:#aebdc6}.lab-field input,.lab-field select{min-width:0;width:100%;background:#101e28;color:#dce8ed;border:1px solid #30424f;border-radius:7px;padding:10px;font:10px var(--mono)}.lab-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.lab-actions .btn{min-width:0}.status-line{display:flex;align-items:center;gap:8px;color:#a4b5bf;font-size:10px;padding:10px 0;border-bottom:1px solid #202f39}.status-dot{width:8px;height:8px;border-radius:50%;background:#71838e;flex:none}.status-dot.good{background:var(--mint);box-shadow:0 0 10px #73f3c566}.status-dot.warn{background:var(--orange)}.status-dot.bad{background:var(--red)}.metric-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.metric-card{border:1px solid #253741;background:#101c25;border-radius:9px;padding:11px;min-width:0}.metric-card small{display:block;font:9px var(--mono);color:#7e929f;text-transform:uppercase;letter-spacing:.6px}.metric-card strong{display:block;font:17px var(--mono);color:#e6f3f4;margin-top:6px;overflow-wrap:anywhere}.metric-card em{display:block;font-style:normal;font-size:9px;color:#78909b;margin-top:3px}.lab-note{font-size:10px;color:#91a4ae;line-height:1.65;border-left:2px solid #477a68;padding:9px 11px;background:#0e1c1a;border-radius:0 7px 7px 0;margin-top:11px}.room-code{font:15px var(--mono);letter-spacing:2px;color:var(--mint);background:#10231f;border:1px dashed #31634f;border-radius:8px;padding:10px 12px;display:inline-flex;align-items:center;gap:9px}.small-copy{color:#748895;font-size:9px;line-height:1.5;margin-top:8px}.event-list{font:10px/1.65 var(--mono);white-space:pre-wrap;max-height:240px;overflow:auto;background:#081117;border:1px solid #263741;border-radius:8px;padding:11px;color:#a4b8c2}.table-wrap{overflow:auto;border:1px solid #283a44;border-radius:9px;margin-top:12px}.research-table{width:100%;border-collapse:collapse;min-width:620px;font:10px var(--mono)}.research-table th,.research-table td{padding:9px 10px;border-bottom:1px solid #25343d;text-align:right;white-space:nowrap}.research-table th{color:#8ea3af;background:#101c25;font-weight:500}.research-table th:first-child,.research-table td:first-child{text-align:left}.research-table tr:last-child td{border-bottom:0}.research-table td{color:#d8e5e9}.chart-panel{border:1px solid #263943;border-radius:10px;padding:10px;background:#091219;margin-top:12px}.chart-panel canvas{width:100%;height:155px;display:block}.camera-stage{height:min(57vw,430px);min-height:255px;position:relative;overflow:hidden;border:1px solid #2e424b;border-radius:12px;background:radial-gradient(ellipse at 50% 40%,#243a3a,#071015 75%);isolation:isolate;cursor:crosshair}.camera-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none}.camera-stage .camera-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#06100dcc,transparent 38%,#06100d60);z-index:-1}.camera-stage .ar-hud{position:absolute;inset:0;pointer-events:none}.ar-crosshair{position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);border:1px solid #73f3c5aa;border-radius:50%;box-shadow:0 0 18px #73f3c522}.ar-crosshair:before,.ar-crosshair:after{content:'';position:absolute;background:#73f3c5aa}.ar-crosshair:before{width:52px;height:1px;left:-9px;top:17px}.ar-crosshair:after{width:1px;height:52px;left:17px;top:-9px}.ar-marker{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);transition:left .07s linear,top .07s linear;display:none;filter:drop-shadow(0 0 8px #ff6075aa)}.ar-marker svg{width:30px;height:38px}.ar-top,.ar-bottom{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:9px var(--mono);color:#d6e9e8}.ar-top{top:12px}.ar-bottom{bottom:12px}.ar-chip{padding:6px 8px;border:1px solid #6b969066;border-radius:5px;background:#07131dbb;backdrop-filter:blur(5px)}.camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:25px;color:#91a5af;z-index:-1;line-height:1.7}.camera-placeholder strong{display:block;color:#d4e7e9;font-size:14px}.qa-row{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #23323b;font-size:10px;color:#9fb1bc}.qa-row:last-child{border-bottom:0}.qa-row b{margin-left:auto;font:10px var(--mono)}.good-text{color:var(--mint)!important}.warn-text{color:var(--orange)!important}.bad-text{color:var(--red)!important}.hide{display:none!important}.muted{color:#8295a1}.range-small{width:100%;accent-color:var(--mint)}.phase-footer{padding:13px 16px;border-top:1px solid #253640;font-size:9px;color:#6f838f;line-height:1.55}.two-buttons{display:flex;gap:8px;flex-wrap:wrap}.subhead{color:#a9bbc3;font-size:10px;margin:14px 0 7px;font-weight:800}.code{font:10px var(--mono);color:#a5f3d7;overflow-wrap:anywhere}
+@media(max-width:900px){.module-grid{grid-template-columns:1fr}.phase-nav{gap:5px}.phase-tab{flex:1;min-width:120px}.workbench-head{align-items:flex-start}.phase-panel{padding:11px}.lab-card{padding:12px}}
+@media(max-width:520px){.lab-fields{grid-template-columns:1fr}.lab-field.full{grid-column:auto}.metric-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.phase-tab{font-size:9px;padding:9px 7px;min-width:calc(50% - 5px)}.camera-stage{min-height:300px}.workbench-head{padding:15px}.workbench-head h2{font-size:22px}}
+
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 9 7l4 7 3-4 5 8H3Z"/><path d="M7 18v-3m10 3v-2"/><circle cx="18" cy="5" r="2"/></svg></div><div><h1>Pin<span>Sight</span></h1><div class="subtitle">Shared Landmark · Simulation Lab</div></div></div>
+    <div class="top-right"><div class="pill"><span class="dot"></span> SIMULATION ONLINE</div><div class="version">PROTOTYPE 0.1.0 · LOCAL DEMO</div></div>
+  </header>
+  <section class="hero">
+    <div><div class="eyebrow">FIELD SYSTEMS / CONCEPT VALIDATION</div><h2>One point. Two views. <em>Same place.</em></h2><p>Explore how a location marked by one observer could appear in a second observer's binocular display. Adjust the geometry, introduce sensor error, and test the wireless link in a safe, simulated environment.</p></div>
+    <div class="hero-actions"><button class="btn" id="resetBtn">↺ Reset lab</button><button class="btn primary" id="pinBtn">＋ Pin this point</button><button class="btn" id="notesBtn">Project notes ↗</button></div>
+  </section>
+  <main class="workspace">
+    <aside class="panel left-panel">
+      <div class="panel-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg> Aim controls</h3><span class="number">OBSERVER A</span></div>
+      <div class="panel-body">
+        <p class="section-label">Choose a point in the scene</p>
+        <div class="control"><div class="control-top"><label for="distance">Target distance</label><span class="value" id="distanceValue">260 m</span></div><input class="range" id="distance" type="range" min="80" max="700" step="10" value="260"><div class="hint">Estimated range from Person A to the selected landmark.</div></div>
+        <div class="control"><div class="control-top"><label for="yawA">Horizontal aim · yaw</label><span class="value" id="yawAValue">−5.0°</span></div><input class="range" id="yawA" type="range" min="-35" max="35" step="0.5" value="-5"></div>
+        <div class="control"><div class="control-top"><label for="pitchA">Vertical aim · pitch</label><span class="value" id="pitchAValue">2.0°</span></div><input class="range" id="pitchA" type="range" min="-12" max="16" step="0.5" value="2"></div>
+        <div class="dual"><button class="btn small" id="centerA">Aim forward</button><button class="btn small" id="targetPreset">Distant ridge</button></div>
+        <div style="height:18px"></div><p class="section-label">Observer B · receiving viewer</p>
+        <div class="control"><div class="control-top"><label for="yawB">Viewer direction · yaw</label><span class="value" id="yawBValue">−16.0°</span></div><input class="range" id="yawB" type="range" min="-40" max="40" step="0.5" value="-16"></div>
+        <div class="control"><div class="control-top"><label for="pitchB">Viewer direction · pitch</label><span class="value" id="pitchBValue">2.0°</span></div><input class="range" id="pitchB" type="range" min="-16" max="16" step="0.5" value="2"></div>
+        <button class="btn small" id="alignB" style="width:100%;margin-top:1px">◎ Auto-align receiver</button>
+        <div style="height:18px"></div><p class="section-label">Scene interaction</p>
+        <div class="hint" style="margin-top:-3px">Drag to orbit the 3D scene, scroll to zoom. You can also click a point on the terrain to aim Observer A at it, then press <b style="color:#cde1e5">Pin this point</b>.</div>
+      </div>
+    </aside>
+    <section class="panel scene-panel">
+      <div class="scene-head"><div class="scene-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#73f3c5" stroke-width="1.8"><path d="M3 7 12 3l9 4-9 5-9-5Z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg> 3D field view <span class="number">/ TERRAIN MODEL</span></div><div style="display:flex;gap:8px;align-items:center"><div class="live-tag"><span class="dot"></span> LIVE GEOMETRY</div><div class="scene-toolbar"><button class="icon-btn" id="cameraReset" title="Reset camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg></button><button class="icon-btn" id="toggleRays" title="Toggle sight lines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div></div>
+      <div class="scene-wrap" id="sceneWrap"><div id="threeMount" style="position:absolute;inset:0"></div><div class="scene-overlay"><div class="overlay-top"><div class="hud-chip">FIELD SIM <span class="mint">● ACTIVE</span><br><span style="color:#8ca2af">TERRAIN / 3D</span></div><div class="hud-chip" style="text-align:right">SCALE <span class="mint">1 UNIT = 5 M</span><br><span style="color:#8ca2af">CLICK TERRAIN TO AIM</span></div></div><div class="overlay-bottom"><div class="axis-legend"><span><i class="legend-line a"></i>OBSERVER A</span><span><i class="legend-line b"></i>OBSERVER B</span><span><i class="legend-line r"></i>SHARED PIN</span></div><div class="hud-chip" id="coordsHud">LAT — · LON —</div></div></div><div class="scene-caption" id="sceneCaption">Drag to rotate · Scroll to zoom · Select terrain to set a point</div></div>
+      <div class="scene-footer"><div class="scene-metric"><label>Link delay</label><strong id="metricLatency">82 <small style="display:inline;font-size:10px">ms</small></strong><small>Simulated one-way</small></div><div class="scene-metric"><label>Target range</label><strong id="metricRange">260 m</strong><small>Estimated from A</small></div><div class="scene-metric"><label>Alignment offset</label><strong id="metricOffset">0.4°</strong><small>Receiver vs target</small></div><div class="scene-metric"><label>Pin status</label><strong id="metricPin" style="color:var(--orange)">PREVIEW</strong><small id="metricPinSmall">Not shared yet</small></div></div>
+    </section>
+    <aside class="panel right-panel">
+      <div class="panel-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2"/><circle cx="10" cy="12" r="2"/></svg> Simulation lab</h3><span class="number">ERROR INJECTION</span></div>
+      <div class="panel-body">
+        <div class="right-section"><p class="section-label">Sensor uncertainty</p>
+          <div class="control"><div class="control-top"><label for="compassError">Compass / yaw error</label><span class="value" id="compassValue">0.5°</span></div><input class="range" id="compassError" type="range" min="0" max="5" step="0.1" value="0.5"><div class="hint">Adds a random bearing offset to the reported point.</div></div>
+          <div class="control"><div class="control-top"><label for="gpsError">Position error</label><span class="value" id="gpsValue">2 m</span></div><input class="range" id="gpsError" type="range" min="0" max="30" step="1" value="2"><div class="hint">Simulates uncertainty in the observers' positions.</div></div>
+        </div>
+        <div class="right-section"><p class="section-label">Wireless link</p>
+          <div class="control"><div class="control-top"><label for="latency">One-way delay</label><span class="value" id="latencyValue">82 ms</span></div><input class="range" id="latency" type="range" min="10" max="450" step="5" value="80"></div>
+          <div class="control"><div class="control-top"><label for="packetLoss">Packet loss</label><span class="value" id="packetLossValue">1%</span></div><input class="range" id="packetLoss" type="range" min="0" max="35" step="1" value="1"></div>
+          <div class="toggle-row"><div class="toggle-info"><strong>Live synchronization</strong><small>Auto-update Person B's marker</small></div><button class="switch on" id="syncSwitch" role="switch" aria-checked="true" aria-label="Live synchronization"></button></div>
+          <div class="toggle-row"><div class="toggle-info"><strong>Simulate link outage</strong><small>Freeze receiver updates</small></div><button class="switch" id="outageSwitch" role="switch" aria-checked="false" aria-label="Simulate link outage"></button></div>
+          <div class="progress-track"><div class="progress-fill" id="linkQuality"></div></div><div class="hint" id="linkQualityLabel">Link quality estimate: 99%</div>
+          <div class="sim-buttons"><button class="btn" id="sendAgain">↗ Resend pin</button><button class="btn danger" id="clearBtn">× Clear pin</button></div>
+        </div>
+        <div class="right-section"><p class="section-label">Receiver diagnostics</p><div class="mini-stat"><span>Transport</span><strong id="transportStatus" style="color:var(--mint)">SIMULATED LINK</strong></div><div class="mini-stat"><span>Marker projection</span><strong id="projectionStatus">IN VIEW</strong></div><div class="mini-stat"><span>Estimated lateral drift</span><strong id="driftStatus">2.3 m</strong></div></div>
+        <div class="lab-notice"><b>Research note</b><br>This model demonstrates geometry and error propagation only. It does not measure real coordinates or provide navigation-grade targeting.</div>
+      </div>
+    </aside>
+  </main>
+  <section class="views">
+    <div class="view-card"><div class="view-head"><strong>01 / Observer A · Origin view</strong><span id="aViewLabel">CAMERA FEED MOCK-UP</span></div><div class="scope-area"><div class="scope" id="scopeA"><svg class="mountain-art" viewBox="0 0 160 160" preserveAspectRatio="none"><path d="M0 87 23 64 38 75 65 35 89 76 104 55 126 81 141 67 160 83V160H0Z" fill="#59756d"/><path d="M0 106 28 83 44 96 69 69 93 98 115 77 140 100 160 88V160H0Z" fill="#314f45"/><path d="M0 130 36 111 62 124 91 103 119 128 143 111 160 124V160H0Z" fill="#1a3930"/><path d="M65 35 77 55 70 51 65 44 59 54Z" fill="#e3efed" opacity=".7"/></svg><div class="crosshair"></div><div class="pin-mark off" id="pinA"><svg viewBox="0 0 24 32" fill="none"><path d="M12 31S2 18.9 2 12A10 10 0 1 1 22 12c0 6.9-10 19-10 19Z" fill="#ff6579" stroke="#fff" stroke-width="1.3"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg></div><div class="scope-reticle"></div></div><div class="scope-info"><div class="big">Point of observation</div><p>A sets the aim direction and selects the landmark that should be shared with the receiving device.</p><div class="readout">AZ <b id="aAzRead">−5.0°</b><br>EL <b id="aElRead">2.0°</b><br>RNG <b id="aRngRead">260 m</b></div></div></div><div class="view-foot"><span>CAM-A / SIMULATED</span><b id="aFoot">AIMING</b></div></div>
+    <div class="view-card"><div class="view-head"><strong>02 / Observer B · Receiver view</strong><span id="bViewLabel">OVERLAY PROJECTION</span></div><div class="scope-area"><div class="scope" id="scopeB"><svg class="mountain-art" viewBox="0 0 160 160" preserveAspectRatio="none"><path d="M0 87 23 64 38 75 65 35 89 76 104 55 126 81 141 67 160 83V160H0Z" fill="#59756d"/><path d="M0 106 28 83 44 96 69 69 93 98 115 77 140 100 160 88V160H0Z" fill="#314f45"/><path d="M0 130 36 111 62 124 91 103 119 128 143 111 160 124V160H0Z" fill="#1a3930"/><path d="M65 35 77 55 70 51 65 44 59 54Z" fill="#e3efed" opacity=".7"/></svg><div class="crosshair"></div><div class="pin-mark off" id="pinB"><svg viewBox="0 0 24 32" fill="none"><path d="M12 31S2 18.9 2 12A10 10 0 1 1 22 12c0 6.9-10 19-10 19Z" fill="#ff6579" stroke="#fff" stroke-width="1.3"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg></div><div class="scope-reticle"></div></div><div class="scope-info"><div class="big" id="receiverTitle">Waiting for pin</div><p id="receiverCopy">When synchronization is active, B receives the selected point and projects it into their own view.</p><div class="readout">AZ ERR <b id="bAzRead">+0.4°</b><br>PIN <b id="bPinRead">NOT RECEIVED</b><br>LINK <b id="bLinkRead">ONLINE</b></div></div></div><div class="view-foot"><span>CAM-B / SIMULATED</span><b id="bFoot">AWAITING DATA</b></div></div>
+  </section>
+  <section class="lower-grid">
+    <div class="lower-card"><div class="lower-title"><h3>Data path / how the prototype works</h3><span>CONCEPT FLOW</span></div><div class="flow"><div class="flow-step"><div class="n">01</div><strong>Choose point</strong><small>Person A aims and pins a landmark</small></div><div class="flow-step"><div class="n">02</div><strong>Estimate geometry</strong><small>Range + bearing + pitch</small></div><div class="flow-step"><div class="n">03</div><strong>Send point</strong><small>Simulated wireless packet</small></div><div class="flow-step"><div class="n">04</div><strong>Project overlay</strong><small>B sees a calculated marker</small></div></div></div>
+    <div class="lower-card"><div class="lower-title"><h3>Build notes</h3><span>FOR A FUTURE HARDWARE REVISION</span></div><div class="notes"><strong>What's simulated vs. real</strong><ul><li>The 3D scene, sight lines, sensor errors, and link quality are simulated.</li><li>The scope circles are UI mock-ups, not live camera imagery.</li><li>A real outdoor system needs camera-to-sensor calibration, a reliable range estimate, observer pose, and a way to identify the same landmark.</li></ul><strong>Prototype stack:</strong> HTML/CSS/JavaScript + Three.js. Next milestone: mobile-friendly camera capture and a synchronized two-browser session.</div></div>
+  </section>
+
+  <section class="workbench" id="nextGenWorkbench">
+    <div class="workbench-head">
+      <div><div class="eyebrow">PINSIGHT 2.0 / ENGINEERING WORKBENCH</div><h2>From simulation to <em>real experiments.</em></h2><p>Four integrated milestones: live peer sharing, a repeatable uncertainty model, a permission-based camera overlay, and a research/QA toolkit. A pin is a shared observation marker for outdoor learning and field research—not a safety-critical navigation instrument.</p></div>
+      <div class="room-code">LAB BUILD <span style="font-size:10px;color:#88a198">v2.0</span></div>
+    </div>
+    <nav class="phase-nav" aria-label="PinSight modules">
+      <button class="phase-tab active" data-phase="multiplayer">01 · MULTIPLAYER</button>
+      <button class="phase-tab" data-phase="research">02 · SCIENCE LAB</button>
+      <button class="phase-tab" data-phase="ar">03 · CAMERA / AR</button>
+      <button class="phase-tab" data-phase="research-tools">04 · RESEARCH TOOLS</button>
+    </nav>
+
+    <section class="phase-panel active" id="phase-multiplayer">
+      <div class="module-grid">
+        <div class="lab-card">
+          <h3><span class="phase-num">01A</span> Connect two observers</h3>
+          <p>Local mode syncs tabs on this browser/origin. Online mode uses Supabase Realtime and requires your own project URL and public/publishable key. Credentials stay in this page's memory and are not stored by PinSight.</p>
+          <div class="lab-fields">
+            <div class="lab-field"><label for="roomCode">Room code</label><input id="roomCode" value="PINSIGHT-DEMO" maxlength="40" autocomplete="off" spellcheck="false"></div>
+            <div class="lab-field"><label for="peerName">Display name</label><input id="peerName" value="Observer A" maxlength="24" autocomplete="off"></div>
+            <div class="lab-field"><label for="peerRole">Role</label><select id="peerRole"><option value="A">Observer A · sender</option><option value="B">Observer B · receiver</option></select></div>
+            <div class="lab-field"><label for="shareMode">Transport</label><select id="shareMode"><option value="local">Same-browser tabs</option><option value="supabase">Online · Supabase</option></select></div>
+            <div class="lab-field full"><label for="supabaseUrl">Supabase project URL (online only)</label><input id="supabaseUrl" placeholder="https://your-project.supabase.co" autocomplete="off" spellcheck="false"></div>
+            <div class="lab-field full"><label for="supabaseKey">Supabase publishable / anon key (never service_role)</label><input id="supabaseKey" type="password" placeholder="sb_publishable_… or public anon key" autocomplete="off"></div>
+          </div>
+          <div class="lab-actions"><button class="btn primary" id="joinRoomBtn">Connect room</button><button class="btn" id="leaveRoomBtn">Disconnect</button><button class="btn" id="copyRoomBtn">Copy room code</button><button class="btn" id="sharePinBtn">Send current pin</button></div>
+          <div class="lab-note"><b>Local demo:</b> open this page in two tabs, choose the same room code, connect both tabs, and select different roles. For different devices or networks, configure your own Supabase project and choose Online. Realtime must be enabled in that project.</div>
+          <details style="margin-top:13px;color:#9aadb7;font-size:10px;line-height:1.65"><summary style="cursor:pointer;color:var(--mint)">Online setup guide</summary><ol style="padding-left:18px"><li>Create a Supabase project and copy its project URL.</li><li>Copy only the public/publishable key (legacy anon key is also public). Never paste a service-role or secret key into a browser.</li><li>Ensure Realtime is enabled. PinSight uses Broadcast + Presence, not a database table.</li><li>Paste the URL/key above, choose Online, and connect the same room on both devices.</li></ol><span class="muted">Online pins use the demo's synthetic 3D scene coordinates; they do not represent real GPS coordinates.</span></details>
+        </div>
+        <div class="lab-card">
+          <h3><span class="phase-num">01B</span> Session telemetry</h3>
+          <div class="status-line"><span class="status-dot" id="roomStatusDot"></span><span id="roomStatusText">Disconnected · no live transport</span></div>
+          <div class="mini-stat"><span>Room</span><strong id="roomStatusCode">PINSIGHT-DEMO</strong></div>
+          <div class="mini-stat"><span>Transport</span><strong id="roomTransportLabel">NOT CONNECTED</strong></div>
+          <div class="mini-stat"><span>Peers detected</span><strong id="peerCount">0</strong></div>
+          <div class="mini-stat"><span>Last packet</span><strong id="lastPacketLabel">—</strong></div>
+          <div class="mini-stat"><span>Last round-trip estimate</span><strong id="roundTripLabel">—</strong></div>
+          <div class="subhead">Collaboration event log</div><div class="event-list" id="multiplayerEvents">No session events yet.</div>
+          <div class="small-copy">The round-trip value is an application-level ping estimate, not a guaranteed network metric. Local BroadcastChannel cannot connect separate physical devices.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-panel" id="phase-research">
+      <div class="module-grid">
+        <div class="lab-card">
+          <h3><span class="phase-num">02A</span> Monte Carlo uncertainty lab</h3>
+          <p>Repeat the same geometry under a declared error model. Each trial samples independent, uniform yaw error, pitch error and horizontal position error. This is a model assumption—not an empirical description of every sensor.</p>
+          <div class="lab-fields">
+            <div class="lab-field"><label for="mcSamples">Trials per run</label><select id="mcSamples"><option value="100">100</option><option value="1000" selected>1,000</option><option value="5000">5,000</option><option value="10000">10,000</option></select></div>
+            <div class="lab-field"><label for="mcSeed">Repeatable seed</label><input id="mcSeed" type="number" min="1" max="2147483646" value="20261013"></div>
+            <div class="lab-field"><label for="mcPitchError">Pitch uncertainty ± degrees</label><input id="mcPitchError" type="number" min="0" max="15" step="0.1" value="0.5"></div>
+            <div class="lab-field"><label for="mcDistance">Research distance (m)</label><input id="mcDistance" type="number" min="10" max="5000" step="10" value="260"></div>
+          </div>
+          <div class="lab-actions"><button class="btn primary" id="runMonteCarloBtn">Run experiment</button><button class="btn" id="runSuiteBtn">Run distance suite</button><button class="btn" id="resetResearchBtn">Reset results</button></div>
+          <div class="lab-note">Model: cross-track error = distance × tan(yaw error) + horizontal position error; vertical error = distance × tan(pitch error) + vertical position error. The reported radial error combines those two components. Inputs use symmetric uniform distributions and independent samples.</div>
+        </div>
+        <div class="lab-card">
+          <h3><span class="phase-num">02B</span> Results overview</h3>
+          <div class="metric-cards">
+            <div class="metric-card"><small>Mean radial error</small><strong id="mcMean">—</strong><em>metres</em></div>
+            <div class="metric-card"><small>RMSE</small><strong id="mcRmse">—</strong><em>metres</em></div>
+            <div class="metric-card"><small>95th percentile</small><strong id="mcP95">—</strong><em>metres</em></div>
+            <div class="metric-card"><small>Maximum sample</small><strong id="mcMax">—</strong><em>metres</em></div>
+            <div class="metric-card"><small>Trials</small><strong id="mcCount">0</strong><em>samples</em></div>
+            <div class="metric-card"><small>Seed</small><strong id="mcSeedOut">—</strong><em>repeatable run</em></div>
+          </div>
+          <div class="chart-panel"><div class="subhead" style="margin:0 0 6px">Error distribution / histogram</div><canvas id="histCanvas" width="640" height="200" aria-label="Histogram of simulated radial error"></canvas></div>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="research-table"><thead><tr><th>Run</th><th>Distance</th><th>Samples</th><th>Mean error</th><th>RMSE</th><th>P95</th><th>Max</th><th>Seed</th></tr></thead><tbody id="researchRows"><tr><td colspan="8" style="text-align:center;color:#768b96">Run an experiment to populate this table.</td></tr></tbody></table></div>
+      <div class="lab-actions"><button class="btn" id="exportCsvBtn">Export results CSV</button><button class="btn" id="exportJsonBtn">Export research JSON</button><button class="btn" id="exportReportBtn">Download technical report</button></div>
+    </section>
+
+    <section class="phase-panel" id="phase-ar">
+      <div class="module-grid">
+        <div class="lab-card">
+          <h3><span class="phase-num">03A</span> Camera orientation overlay</h3>
+          <p>This is an experimental camera-assisted directional overlay. Tap a feature in the camera view to remember its approximate bearing/elevation, then rotate the phone and observe how the marker moves. It is not a world-locked AR anchor.</p>
+          <div class="camera-stage" id="arStage" aria-label="Camera view with an experimental overlay">
+            <video id="arVideo" autoplay muted playsinline></video><div class="camera-placeholder" id="cameraPlaceholder"><div><strong>CAMERA / AR LAB</strong>Camera is off until you press Start camera.<br>HTTPS or localhost is usually required.</div></div><div class="camera-shade"></div>
+            <div class="ar-hud"><div class="ar-top"><span class="ar-chip" id="arCameraStatus">CAMERA OFF</span><span class="ar-chip" id="arHeadingStatus">HEADING —</span></div><div class="ar-crosshair"></div><div class="ar-marker" id="arMarker"><svg viewBox="0 0 24 32" fill="none"><path d="M12 31S2 18.9 2 12A10 10 0 1 1 22 12c0 6.9-10 19-10 19Z" fill="#ff6579" stroke="#fff" stroke-width="1.3"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg></div><div class="ar-bottom"><span class="ar-chip" id="arAimStatus">NO LANDMARK LOCKED</span><span class="ar-chip" id="arPoseStatus">ORIENTATION UNAVAILABLE</span></div></div>
+          </div>
+          <div class="lab-actions"><button class="btn primary" id="startArBtn">Start camera + sensors</button><button class="btn" id="stopArBtn">Stop camera</button><button class="btn" id="clearArAimBtn">Clear landmark</button><button class="btn" id="useArBearingBtn">Use current heading as target</button><button class="btn" id="shareArAimBtn">Share AR landmark</button></div>
+          <div class="lab-note">Camera and motion permissions are requested only after you press Start. The app does not upload or store the camera stream. Heading may be approximate or unavailable depending on the device/browser. Avoid using this overlay for navigation or safety-critical decisions.</div>
+        </div>
+        <div class="lab-card">
+          <h3><span class="phase-num">03B</span> AR sensor diagnostics</h3>
+          <div class="metric-cards">
+            <div class="metric-card"><small>Heading</small><strong id="arHeadingValue">—</strong><em>degrees / compass-like</em></div>
+            <div class="metric-card"><small>Pitch</small><strong id="arPitchValue">—</strong><em>approximate degrees</em></div>
+            <div class="metric-card"><small>Target bearing</small><strong id="arTargetBearing">—</strong><em>captured from tap</em></div>
+            <div class="metric-card"><small>Horizontal offset</small><strong id="arOffsetValue">—</strong><em>degrees from center</em></div>
+          </div>
+          <div class="subhead">Capability checks</div>
+          <div id="arCapabilityRows"><div class="qa-row"><span>Camera API</span><b class="muted">not checked</b></div><div class="qa-row"><span>Device orientation</span><b class="muted">not checked</b></div><div class="qa-row"><span>Immersive WebXR AR</span><b class="muted">not checked</b></div></div>
+          <div class="lab-actions"><button class="btn" id="checkArSupportBtn">Check device support</button></div>
+          <div class="small-copy">WebXR immersive AR support varies by browser/device. This fallback uses a camera background plus approximate orientation geometry; a proper geographic anchor requires additional localisation and calibration.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-panel" id="phase-research-tools">
+      <div class="module-grid">
+        <div class="lab-card">
+          <h3><span class="phase-num">04A</span> Automated software QA</h3>
+          <p>Run deterministic software checks on the experiment model, percentile calculations, repeatability and room-code sanitisation.</p>
+          <div class="lab-actions"><button class="btn primary" id="runQaBtn">Run software QA</button><button class="btn" id="runCapabilityBtn">Scan browser capabilities</button></div>
+          <div id="qaResults" style="margin-top:11px"><div class="qa-row"><span>QA suite</span><b class="muted">not run</b></div></div>
+        </div>
+        <div class="lab-card">
+          <h3><span class="phase-num">04B</span> Research record & export</h3>
+          <p>Capture what ran, when it ran, the assumptions used, device capabilities, and an event log. Downloads are generated locally in your browser.</p>
+          <div class="mini-stat"><span>Experiment runs in this session</span><strong id="sessionRunCount">0</strong></div>
+          <div class="mini-stat"><span>Logged simulator events</span><strong id="sessionEventCount">0</strong></div>
+          <div class="mini-stat"><span>Browser engine</span><strong id="browserEngine">—</strong></div>
+          <div class="mini-stat"><span>Camera permission</span><strong id="cameraState">NOT REQUESTED</strong></div>
+          <div class="mini-stat"><span>Multiplayer</span><strong id="researchNetworkState">DISCONNECTED</strong></div>
+          <div class="lab-actions"><button class="btn primary" id="downloadEvidenceBtn">Export full research bundle</button><button class="btn" id="downloadQaBtn">Export QA JSON</button></div>
+        </div>
+      </div>
+      <div class="lab-note"><b>Research integrity:</b> separate simulated values from measurements. Keep seeds and assumptions with each run, report failed tests as well as passing ones, and never label this prototype as a calibrated binocular or a validated field-navigation device.</div>
+    </section>
+    <div class="phase-footer">PinSight 2.0 · software-first field-observation research prototype. Online collaboration requires the developer's own realtime backend configuration. Camera mode is opt-in and local; WebXR/AR support is browser dependent. No physical device calibration or field accuracy has been validated.</div>
+  </section>
+
+  <footer class="footer"><span>PINSIGHT / TERRAIN & NETWORK SIMULATOR</span><span>NO REAL GPS · NO CALIBRATED OPTICS · NOT FOR SAFETY-CRITICAL NAVIGATION</span><span>MADE AS A SOFTWARE-FIRST ENGINEERING DEMO</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="notesModal"><div class="modal"><div class="modal-head"><h3>PinSight · Project notes</h3><button class="close" id="closeNotes">Close ×</button></div><p><b style="color:#dff4ec">Project goal:</b> explore how a selected landmark can be shared between two observers and rendered as a marker in the receiving viewer.</p><p><b style="color:#dff4ec">Current prototype:</b> interactive 3D terrain, source/receiver viewpoints, pin state, receiver alignment, sensor-error injection, and simulated link delay/loss.</p><p><b style="color:#dff4ec">Known limitations:</b> this is not a real sensor fusion system. The camera views are illustrative; the link is simulated locally; and the reported error metrics are explanatory, not validated accuracy claims.</p><p><b style="color:#dff4ec">Suggested build sequence:</b></p><ol><li>Polish the simulation and document the math assumptions.</li><li>Add map-based landmark selection and two-browser synchronization.</li><li>Add phone-camera orientation data and permission handling.</li><li>Test in a controlled setting and compare predicted vs. observed alignment.</li><li>Only then evaluate optics, display ergonomics, battery, and enclosure.</li></ol><p><b style="color:#dff4ec">Demo event log</b></p><pre id="exportLog">PinSight simulator initialised.</pre><button class="btn primary" id="downloadReport">Download simulation report (.txt)</button></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const state = { pinned:false, synced:false, syncEnabled:true, outage:false, rays:true, sentAt:0, log:[], seed:17 };
+const inputs = ['distance','yawA','pitchA','yawB','pitchB','compassError','gpsError','latency','packetLoss'];
+const fmtDeg = n => `${n < 0 ? '−' : '+'}${Math.abs(n).toFixed(1)}°`;
+const rad = d => d*Math.PI/180;
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+let toastTimer;
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function logEvent(s,kind='ok'){const time=new Date().toLocaleTimeString('en-GB',{hour12:false});state.log.unshift(`[${time}] ${s}`);state.log=state.log.slice(0,15); if($('exportLog'))$('exportLog').textContent=state.log.join('\n');}
+function setSwitch(el,on){el.classList.toggle('on',on);el.setAttribute('aria-checked',String(on));}
+function toggleSwitch(id,prop){const el=$(id);const on=!state[prop];state[prop]=on;setSwitch(el,on);return on;}
+
+// Three.js scene: generated terrain and instrument markers are all synthetic.
+const mount=$('threeMount');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#83aebd');scene.fog=new THREE.Fog('#83aebd',130,260);
+const camera=new THREE.PerspectiveCamera(48,1,0.1,800);camera.position.set(78,64,90);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;mount.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,8,18);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=25;controls.maxDistance=220;controls.maxPolarAngle=Math.PI*.49;
+scene.add(new THREE.HemisphereLight('#e3f8ff','#263b35',2.0));
+const sun=new THREE.DirectionalLight('#fff3d8',2.7);sun.position.set(-55,100,35);scene.add(sun);
+const fill=new THREE.DirectionalLight('#76d2dc',.85);fill.position.set(70,30,-70);scene.add(fill);
+const matGround=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0});
+function terrainH(x,z){return 2 + 3.4*Math.sin(x*.038+0.8)*Math.cos(z*.031) + 2.0*Math.sin(z*.06+x*.012) + 8*Math.exp(-((x-19)**2+(z-72)**2)/1250) + 4.5*Math.exp(-((x+41)**2+(z-95)**2)/900) - 1.5*Math.exp(-((x+18)**2+(z-15)**2)/900);}
+const terrainGeo=new THREE.PlaneGeometry(240,240,120,120);terrainGeo.rotateX(-Math.PI/2);const pos=terrainGeo.attributes.position;const colors=[];const c1=new THREE.Color('#173d32'),c2=new THREE.Color('#50755f'),c3=new THREE.Color('#839080'),tmpC=new THREE.Color();
+for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);const y=terrainH(x,z);pos.setY(i,y);const f=clamp((y-1)/12,0,1);tmpC.copy(c1).lerp(c2,clamp(f*1.35,0,1));if(f>.7)tmpC.lerp(c3,(f-.7)*.65);colors.push(tmpC.r,tmpC.g,tmpC.b);}terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));terrainGeo.computeVertexNormals();const terrain=new THREE.Mesh(terrainGeo,matGround);terrain.receiveShadow=true;scene.add(terrain);
+const grid=new THREE.GridHelper(240,48,'#c7e4d4','#c7e4d4');grid.position.y=-.2;grid.material.transparent=true;grid.material.opacity=.10;scene.add(grid);
+// Distant ridge silhouettes.
+function addPeak(x,z,height,radius,color){const mesh=new THREE.Mesh(new THREE.ConeGeometry(radius,height,5,1),new THREE.MeshStandardMaterial({color,roughness:1,flatShading:true}));mesh.position.set(x,terrainH(x,z)+height*.46,z);mesh.rotation.y=(x%7)*.07;scene.add(mesh);return mesh;}
+for(let i=0;i<23;i++){const x=-95+i*8.5,z=101+(i%4)*7,h=20+(Math.sin(i*1.8)+1)*10,r=10+(i%5)*3;addPeak(x,z,h,r,i%3===0?'#718a91':i%3===1?'#607e86':'#78939a');}
+for(let i=0;i<17;i++){const x=-78+i*10,z=73+(i%3)*5,h=10+(Math.sin(i*2.1)+1)*6,r=8+(i%4)*2;addPeak(x,z,h,r,i%2?'#456a61':'#52766d');}
+// Randomized, deterministic tree clusters using low-poly conifers.
+let seed=31;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646;}
+const treeGroup=new THREE.Group();scene.add(treeGroup);
+function addTree(x,z,s){const base=terrainH(x,z);if(base<0)return;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.2*s,1.4*s,5),new THREE.MeshStandardMaterial({color:'#57483a',roughness:1}));trunk.position.set(x,base+.7*s,z);treeGroup.add(trunk);for(let k=0;k<3;k++){const h=(2.0-k*.25)*s,r=(1.05-k*.15)*s;const crown=new THREE.Mesh(new THREE.ConeGeometry(r,h,5),new THREE.MeshStandardMaterial({color:k===0?'#1c5140':k===1?'#28624b':'#347052',roughness:1,flatShading:true}));crown.position.set(x,base+(1.1+k*.73)*s,z);crown.rotation.y=rnd()*3;treeGroup.add(crown);}}
+for(let i=0;i<240;i++){const x=(rnd()-.5)*200,z=(rnd()-.5)*170;if((Math.abs(x+7)<18&&Math.abs(z+5)<12)||(Math.abs(x-8)<15&&Math.abs(z+18)<12))continue;if(z>64&&rnd()>.5)continue;addTree(x,z,.65+rnd()*.7);}
+// Observers and binocular models.
+const A=new THREE.Vector3(-7,0,-5),B=new THREE.Vector3(9,0,-20);
+function groundEye(p){return new THREE.Vector3(p.x,terrainH(p.x,p.z)+3.3,p.z);}
+function makeObserver(p,color,heading){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(1.05,2.4,4,7),new THREE.MeshStandardMaterial({color,roughness:.8}));body.position.set(0,2.0,0);g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.73,12,10),new THREE.MeshStandardMaterial({color:'#c7a58a',roughness:.8}));head.position.set(0,4.0,.1);g.add(head);const pack=new THREE.Mesh(new THREE.BoxGeometry(1.8,2.0,.8),new THREE.MeshStandardMaterial({color:'#243c3d',roughness:1}));pack.position.set(0,2.2,-.65);g.add(pack);const bin=new THREE.Group();const housing=new THREE.Mesh(new THREE.BoxGeometry(1.65,.56,.7),new THREE.MeshStandardMaterial({color:'#10191e',roughness:.5,metalness:.3}));bin.add(housing);for(const xx of [-.55,.55]){const tube=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.62,14),new THREE.MeshStandardMaterial({color:'#26343b',metalness:.55,roughness:.35}));tube.rotation.x=Math.PI/2;tube.position.set(xx,.06,.46);bin.add(tube);const glass=new THREE.Mesh(new THREE.CircleGeometry(.18,16),new THREE.MeshStandardMaterial({color:color,emissive:color,emissiveIntensity:.35,metalness:.5,roughness:.15}));glass.position.set(xx,.06,.78);bin.add(glass);}bin.position.set(0,3.75,.55);g.add(bin);g.position.set(p.x,terrainH(p.x,p.z),p.z);g.rotation.y=heading;scene.add(g);return g;}
+const obA=makeObserver(A,'#6af0be',0),obB=makeObserver(B,'#77abff',0);
+function makeRing(color){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.7,.09,8,48),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9}));ring.rotation.x=Math.PI/2;scene.add(ring);return ring;}
+const ringA=makeRing('#73f3c5'),ringB=makeRing('#6ca9ff');ringA.position.set(A.x,terrainH(A.x,A.z)+.12,A.z);ringB.position.set(B.x,terrainH(B.x,B.z)+.12,B.z);
+function makeRay(color,dashed=false){const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,1,0)]);const mat=dashed?new THREE.LineDashedMaterial({color,dashSize:1.8,gapSize:1.1,transparent:true,opacity:.9}):new THREE.LineBasicMaterial({color,transparent:true,opacity:.85});const line=new THREE.Line(geo,mat);scene.add(line);return line;}
+const rayA=makeRay('#73f3c5',true),rayB=makeRay('#6ca9ff',true),rayPin=makeRay('#ff6579',false);const aimLine=makeRay('#ffe2a0',true);
+function setLine(line,p1,p2){line.geometry.dispose();line.geometry=new THREE.BufferGeometry().setFromPoints([p1,p2]);if(line.computeLineDistances)line.computeLineDistances();}
+const targetGroup=new THREE.Group();scene.add(targetGroup);const pinStem=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,2.8,8),new THREE.MeshStandardMaterial({color:'#ff6478',emissive:'#8e203a',emissiveIntensity:.4}));pinStem.position.y=1.4;targetGroup.add(pinStem);const pinHead=new THREE.Mesh(new THREE.SphereGeometry(.72,16,12),new THREE.MeshStandardMaterial({color:'#ff6478',emissive:'#a91936',emissiveIntensity:.6,roughness:.25}));pinHead.position.y=3.1;targetGroup.add(pinHead);const pinHalo=new THREE.Mesh(new THREE.TorusGeometry(1.55,.075,8,36),new THREE.MeshBasicMaterial({color:'#ff6478',transparent:true,opacity:.95}));pinHalo.rotation.x=Math.PI/2;pinHalo.position.y=.1;targetGroup.add(pinHalo);
+const hoverDot=new THREE.Mesh(new THREE.SphereGeometry(.65,12,8),new THREE.MeshBasicMaterial({color:'#ffe2a0'}));scene.add(hoverDot);
+const raycaster=new THREE.Raycaster(),ndc=new THREE.Vector2();let targetPoint=new THREE.Vector3(),previewPoint=new THREE.Vector3(),hoverPoint=null;let lastPoint=targetPoint.clone();
+function calculatePoint(noise=false){const d=Number($('distance').value)/5,yaw=rad(Number($('yawA').value)),pitch=rad(Number($('pitchA').value));const eye=groundEye(A);let yawN=yaw,pitchN=pitch;if(noise){yawN+=rad((Math.random()*2-1)*Number($('compassError').value));const gp=Number($('gpsError').value)/5;yawN+=Math.atan2((Math.random()*2-1)*gp,Math.max(1,d));}const horizontal=d*Math.cos(pitchN);const x=eye.x+Math.sin(yawN)*horizontal;const z=eye.z+Math.cos(yawN)*horizontal;const y=terrainH(x,z)+.65;return new THREE.Vector3(x,y,z);}
+function idealB(target){const eye=groundEye(B);const dx=target.x-eye.x,dz=target.z-eye.z,dy=target.y-eye.y;return {yaw:Math.atan2(dx,dz)*180/Math.PI,pitch:Math.atan2(dy,Math.hypot(dx,dz))*180/Math.PI};}
+function getProjection(target){const eye=groundEye(B);const dx=target.x-eye.x,dz=target.z-eye.z,dy=target.y-eye.y;const bearing=Math.atan2(dx,dz)*180/Math.PI;const pitch=Math.atan2(dy,Math.hypot(dx,dz))*180/Math.PI;let yawErr=bearing-Number($('yawB').value);yawErr=((yawErr+180)%360+360)%360-180;const pitchErr=pitch-Number($('pitchB').value);const fov=20;return {x:50+(yawErr/fov)*100,y:50-(pitchErr/fov)*100,yawErr,pitchErr,bearing,pitch};}
+function moveMarker(el,p){el.style.left=`${clamp(p.x,4,96)}%`;el.style.top=`${clamp(p.y,5,93)}%`;el.classList.toggle('off',!state.pinned);}
+function updateScene(){const preview=calculatePoint(false);previewPoint.copy(preview);const actual=state.pinned?targetPoint:previewPoint;hoverDot.position.copy(previewPoint);hoverDot.visible=!state.pinned;
+  targetGroup.position.copy(actual);targetGroup.visible=state.pinned;
+  const eA=groundEye(A),eB=groundEye(B);setLine(aimLine,eA,previewPoint);aimLine.visible=state.rays&&!state.pinned;setLine(rayA,eA,actual);rayA.visible=state.rays&&state.pinned;setLine(rayB,eB,actual);rayB.visible=state.rays&&state.pinned;rayPin.visible=state.rays&&state.pinned;setLine(rayPin,actual.clone().add(new THREE.Vector3(0,3,0)),actual.clone().add(new THREE.Vector3(0,8,0)));
+  obA.rotation.y=Math.atan2(previewPoint.x-A.x,previewPoint.z-A.z);obB.rotation.y=Math.atan2(actual.x-B.x,actual.z-B.z);
+  const proj=getProjection(actual);moveMarker($('pinA'),{x:50,y:50});moveMarker($('pinB'),proj);$('pinA').classList.toggle('off',!state.pinned);const bValid=state.pinned&&state.synced&&state.syncEnabled&&!state.outage; $('pinB').classList.toggle('off',!bValid);
+  // Scope B pin can leave the scope; keep a slim edge cue instead of pretending exact registration.
+  $('pinB').style.opacity=(proj.x<4||proj.x>96||proj.y<5||proj.y>93)?'.55':'1';
+  const offset=Math.hypot(proj.yawErr,proj.pitchErr);$('metricOffset').innerHTML=`${offset.toFixed(1)}<small style="display:inline;font-size:10px">°</small>`;$('metricRange').textContent=$('distance').value+' m';$('metricLatency').innerHTML=`${$('latency').value}<small style="display:inline;font-size:10px"> ms</small>`;
+  $('aAzRead').textContent=fmtDeg(Number($('yawA').value));$('aElRead').textContent=fmtDeg(Number($('pitchA').value));$('aRngRead').textContent=$('distance').value+' m';$('bAzRead').textContent=fmtDeg(proj.yawErr);$('driftStatus').textContent=(Math.tan(rad(offset))*Number($('distance').value)).toFixed(1)+' m';
+  const projectionIn=proj.x>=4&&proj.x<=96&&proj.y>=5&&proj.y<=93;const q=state.outage?0:Math.max(0,100-Number($('packetLoss').value)-Number($('latency').value)/25);$('linkQuality').style.width=q+'%';$('linkQualityLabel').textContent=state.outage?'Link quality: 0% · outage simulated':`Link quality estimate: ${Math.round(q)}%`;$('transportStatus').textContent=state.outage?'LINK DOWN':state.syncEnabled?'SIMULATED LINK':'SYNC PAUSED';$('transportStatus').style.color=state.outage?'var(--red)':state.syncEnabled?'var(--mint)':'var(--orange)';
+  $('projectionStatus').textContent=!state.pinned?'NO PIN':!bValid?'NO DATA':projectionIn?'IN VIEW':'OUT OF VIEW';$('projectionStatus').style.color=(!state.pinned||!bValid)?'var(--orange)':projectionIn?'var(--mint)':'var(--red)';
+  $('metricPin').textContent=state.pinned?(bValid?'SHARED':'PINNED'):'PREVIEW';$('metricPin').style.color=state.pinned?'var(--mint)':'var(--orange)';$('metricPinSmall').textContent=state.pinned?(bValid?'Receiver updated':'Awaiting receiver'):'Not shared yet';$('coordsHud').textContent=`X ${actual.x.toFixed(1)} · Z ${actual.z.toFixed(1)}`;
+  $('receiverTitle').textContent=!state.pinned?'Waiting for pin':!bValid?'Pin not synced':projectionIn?'Landmark shared':'Pin outside view';$('receiverCopy').textContent=!state.pinned?'When A pins a landmark, B can receive the point and see its projected position.':!bValid?'The selected point exists, but receiver updates are paused or the simulated link is down.':projectionIn?'The marker position shifts as you adjust B’s viewing direction and the injected sensor errors.':'The target is outside the current simulated field of view. Change B’s yaw or pitch to bring it into frame.';$('bPinRead').textContent=!state.pinned?'NOT RECEIVED':bValid?'RECEIVED':'PENDING';$('bLinkRead').textContent=state.outage?'DOWN':state.syncEnabled?'ONLINE':'PAUSED';$('bFoot').textContent=!state.pinned?'AWAITING DATA':!bValid?'LINK / SYNC HOLD':projectionIn?'PIN OVERLAY ON':'PIN OUT OF VIEW';$('aFoot').textContent=state.pinned?'POINT LOCKED':'AIMING';
+}
+function refreshLabels(){const d=$('distance').value; $('distanceValue').textContent=d+' m';$('yawAValue').textContent=fmtDeg(Number($('yawA').value));$('pitchAValue').textContent=fmtDeg(Number($('pitchA').value));$('yawBValue').textContent=fmtDeg(Number($('yawB').value));$('pitchBValue').textContent=fmtDeg(Number($('pitchB').value));$('compassValue').textContent=Number($('compassError').value).toFixed(1)+'°';$('gpsValue').textContent=$('gpsError').value+' m';$('latencyValue').textContent=$('latency').value+' ms';$('packetLossValue').textContent=$('packetLoss').value+'%';updateScene();}
+function pinPoint(){targetPoint.copy(calculatePoint(true));state.pinned=true;state.synced=false;state.sentAt=performance.now();updateScene();logEvent(`Point pinned at estimated range ${$('distance').value} m`);if(state.syncEnabled&&!state.outage)sendPin(false);else toast('Pin saved locally · receiver not updated');refreshLabels();}
+function sendPin(showToast=true){if(!state.pinned){toast('Aim at a point and pin it first');return;}if(state.outage){logEvent('Send failed: simulated link outage','bad');toast('Link outage: pin could not be sent');return;}if(!state.syncEnabled){logEvent('Send queued: live synchronization is paused','warn');toast('Sync paused · turn on live synchronization');return;}const delay=Number($('latency').value);state.synced=false;updateScene();logEvent(`Sending pin packet · ${delay} ms simulated delay`,'warn');setTimeout(()=>{if(state.outage||!state.syncEnabled)return;state.synced=true;state.sentAt=performance.now();updateScene();logEvent('Receiver B acknowledged shared pin');if(showToast)toast('Pin received by Observer B');},delay);}
+function setTargetPreset(){ $('distance').value=320;$('yawA').value=12;$('pitchA').value=4;refreshLabels();toast('Distant ridge aim loaded');}
+function syncIdealB(){const p=state.pinned?targetPoint:calculatePoint(false);const opt=idealB(p);$('yawB').value=clamp(opt.yaw,-40,40).toFixed(1);$('pitchB').value=clamp(opt.pitch,-16,16).toFixed(1);refreshLabels();logEvent('Receiver view aligned to current point');toast('Receiver aligned to the simulated landmark');}
+for(const id of inputs)$(id).addEventListener('input',()=>{if(id==='distance'||id==='yawA'||id==='pitchA'){if(state.pinned){state.pinned=false;state.synced=false;logEvent('Aim changed · old pin cleared; pin again to share','warn');}}refreshLabels();});
+$('pinBtn').addEventListener('click',pinPoint);$('sendAgain').addEventListener('click',()=>sendPin(true));$('clearBtn').addEventListener('click',()=>{state.pinned=false;state.synced=false;updateScene();refreshLabels();logEvent('Pin cleared by user');toast('Shared pin cleared');});$('resetBtn').addEventListener('click',()=>{const defaults={distance:260,yawA:-5,pitchA:2,yawB:-16,pitchB:2,compassError:.5,gpsError:2,latency:80,packetLoss:1};for(const [k,v] of Object.entries(defaults))$(k).value=v;state.pinned=false;state.synced=false;state.syncEnabled=true;state.outage=false;setSwitch($('syncSwitch'),true);setSwitch($('outageSwitch'),false);controls.target.set(0,8,18);camera.position.set(78,64,90);controls.update();refreshLabels();logEvent('Simulation parameters reset to defaults');toast('Lab reset to defaults');});$('centerA').addEventListener('click',()=>{$('yawA').value=0;$('pitchA').value=0;refreshLabels();});$('targetPreset').addEventListener('click',setTargetPreset);$('alignB').addEventListener('click',syncIdealB);$('cameraReset').addEventListener('click',()=>{camera.position.set(78,64,90);controls.target.set(0,8,18);controls.update();});$('toggleRays').addEventListener('click',()=>{state.rays=!state.rays;updateScene();$('toggleRays').style.color=state.rays?'var(--mint)':'#9db0bb';toast(state.rays?'Sight lines shown':'Sight lines hidden');});$('syncSwitch').addEventListener('click',()=>{const on=toggleSwitch('syncSwitch','syncEnabled');if(on&&state.pinned&&!state.outage)sendPin(false);else updateScene();logEvent(`Live synchronization ${on?'enabled':'paused'}`,on?'ok':'warn');});$('outageSwitch').addEventListener('click',()=>{const on=toggleSwitch('outageSwitch','outage');updateScene();logEvent(`Simulated link outage ${on?'enabled':'cleared'}`,on?'bad':'ok');toast(on?'Link outage simulated':'Link restored');});
+$('notesBtn').addEventListener('click',()=>{$('notesModal').classList.add('show');$('exportLog').textContent=state.log.join('\n')||'PinSight simulator initialised.';});$('closeNotes').addEventListener('click',()=>$('notesModal').classList.remove('show'));$('notesModal').addEventListener('click',e=>{if(e.target===$('notesModal'))$('notesModal').classList.remove('show');});$('downloadReport').addEventListener('click',()=>{const report=`PINSIGHT SIMULATION REPORT\nGenerated: ${new Date().toISOString()}\n\nPARAMETERS\nDistance: ${$('distance').value} m\nSource yaw: ${$('yawA').value} deg\nSource pitch: ${$('pitchA').value} deg\nReceiver yaw: ${$('yawB').value} deg\nReceiver pitch: ${$('pitchB').value} deg\nCompass error amplitude: ${$('compassError').value} deg\nPosition error amplitude: ${$('gpsError').value} m\nLink delay: ${$('latency').value} ms\nPacket loss: ${$('packetLoss').value}%\nPin set: ${state.pinned}\nReceiver synced: ${state.synced}\nLink outage: ${state.outage}\n\nEVENT LOG\n${state.log.join('\n')}\n\nNOTE\nIllustrative software simulation only. Not real GPS, RF, camera tracking, or navigation.\n`;const blob=new Blob([report],{type:'text/plain'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='pinsight-simulation-report.txt';a.click();URL.revokeObjectURL(url);toast('Simulation report downloaded');});
+
+// A click on terrain updates the aiming controls. Orbit drags are ignored.
+let pointerStart=null;renderer.domElement.addEventListener('pointerdown',e=>{pointerStart={x:e.clientX,y:e.clientY};});renderer.domElement.addEventListener('pointerup',e=>{if(!pointerStart)return;const moved=Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y);pointerStart=null;if(moved>5)return;const rect=renderer.domElement.getBoundingClientRect();ndc.x=((e.clientX-rect.left)/rect.width)*2-1;ndc.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(ndc,camera);const hits=raycaster.intersectObject(terrain,false);if(!hits.length)return;const p=hits[0].point;const eye=groundEye(A),dx=p.x-eye.x,dz=p.z-eye.z,dy=p.y-eye.y;const horiz=Math.hypot(dx,dz),dist=Math.hypot(horiz,dy)*5;const yawDeg=Math.atan2(dx,dz)*180/Math.PI;const pitchDeg=Math.atan2(dy,horiz)*180/Math.PI;$('distance').value=clamp(Math.round(dist/10)*10,80,700);$('yawA').value=clamp(Math.round(yawDeg*2)/2,-35,35);$('pitchA').value=clamp(Math.round(pitchDeg*2)/2,-12,16);if(state.pinned){state.pinned=false;state.synced=false;}refreshLabels();logEvent('Terrain point selected by scene click');toast('Aim set from terrain point · press Pin this point');});
+
+function resize(){const r=mount.getBoundingClientRect();const w=Math.max(1,r.width),h=Math.max(1,r.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(mount);window.addEventListener('resize',resize);resize();
+function animate(){requestAnimationFrame(animate);controls.update();const t=performance.now()*.001;ringA.scale.setScalar(1+.05*Math.sin(t*2));ringB.scale.setScalar(1+.05*Math.sin(t*2+1));if(state.pinned){pinHalo.scale.setScalar(1+.12*Math.sin(t*3));}renderer.render(scene,camera);}animate();
+refreshLabels();logEvent('Simulator loaded · synthetic terrain ready');logEvent('No real sensor or location data connected','warn');
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PinSight 2.0 extensions: live collaboration, Monte Carlo research, camera HUD,
+// experiment export, and deterministic QA.
+// ─────────────────────────────────────────────────────────────────────────────
+const pinSight2 = {
+  localBus: null, supabase: null, cloudChannel: null, connected: false,
+  transport: 'none', room: '', role: 'A', peerId: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
+  events: [], peers: 0, lastPingAt: 0, pingTimer: null,
+  runs: [], qa: [],
+  stream: null, orientationHandler: null, orientationStarted: false,
+  heading: null, pitch: null, headingKind: 'unavailable', targetBearing: null, targetPitch: null,
+  arFovH: 60, arFovV: 45,
+};
+const p2 = id => document.getElementById(id);
+function p2Log(message, kind='ok') {
+  const t = new Date().toLocaleTimeString('en-GB', {hour12:false});
+  pinSight2.events.unshift(`[${t}] ${message}`);
+  pinSight2.events = pinSight2.events.slice(0, 40);
+  const panel = p2('multiplayerEvents'); if(panel) panel.textContent = pinSight2.events.join('\n');
+  const n = p2('sessionEventCount'); if(n) n.textContent = String(state.log.length + pinSight2.events.length);
+}
+function p2Status(message, mood='neutral') {
+  p2('roomStatusText').textContent = message;
+  p2('roomStatusDot').className = 'status-dot' + (mood === 'good' ? ' good' : mood === 'warn' ? ' warn' : mood === 'bad' ? ' bad' : '');
+  p2('roomTransportLabel').textContent = pinSight2.transport.toUpperCase();
+  p2('researchNetworkState').textContent = pinSight2.connected ? pinSight2.transport.toUpperCase() : 'DISCONNECTED';
+}
+function normalizeP2Room(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,40) || 'PINSIGHT-DEMO'; }
+function p2SetTab(name) {
+  document.querySelectorAll('.phase-tab').forEach(b => b.classList.toggle('active', b.dataset.phase === name));
+  document.querySelectorAll('.phase-panel').forEach(p => p.classList.toggle('active', p.id === 'phase-' + name));
+  if(name === 'ar') checkArCapabilities(false);
+}
+document.querySelectorAll('.phase-tab').forEach(b => b.addEventListener('click', () => p2SetTab(b.dataset.phase)));
+
+function stopP2Transport() {
+  if(pinSight2.pingTimer) clearInterval(pinSight2.pingTimer);
+  pinSight2.pingTimer = null;
+  if(pinSight2.localBus) { try { pinSight2.localBus.close(); } catch{} pinSight2.localBus = null; }
+  if(pinSight2.cloudChannel && pinSight2.supabase) { try { pinSight2.supabase.removeChannel(pinSight2.cloudChannel); } catch{} }
+  pinSight2.cloudChannel = null; pinSight2.supabase = null; pinSight2.connected = false; pinSight2.transport = 'none'; pinSight2.peers = 0;
+  p2('peerCount').textContent = '0';
+  p2Status('Disconnected · no live transport', 'neutral');
+}
+function p2HandlePacket(packet) {
+  if(!packet || packet.sender === pinSight2.peerId) return;
+  if(packet.type === 'pin' && packet.point && Number.isFinite(packet.point.x) && Number.isFinite(packet.point.y) && Number.isFinite(packet.point.z)) {
+    targetPoint.set(packet.point.x, packet.point.y, packet.point.z);
+    state.pinned = true; state.synced = true; state.sentAt = performance.now();
+    updateScene(); refreshLabels();
+    p2('lastPacketLabel').textContent = new Date().toLocaleTimeString();
+    p2Log(`Received shared observation marker from ${packet.name || 'peer'} · ${packet.transport || 'realtime'}`);
+    p2Status(`Connected · received shared pin from ${packet.name || 'peer'}`, 'good');
+    toast('Shared observation marker received');
+  } else if(packet.type === 'clear') {
+    state.pinned = false; state.synced = false; updateScene(); refreshLabels();
+    p2('lastPacketLabel').textContent = new Date().toLocaleTimeString();
+    p2Log(`Peer ${packet.name || ''} cleared the shared marker`);
+  } else if(packet.type === 'ar-bearing' && Number.isFinite(packet.targetBearing) && Number.isFinite(packet.targetPitch)) {
+    pinSight2.targetBearing = ((packet.targetBearing % 360) + 360) % 360;
+    pinSight2.targetPitch = packet.targetPitch;
+    showArValues();
+    p2('lastPacketLabel').textContent = new Date().toLocaleTimeString();
+    p2Log(`Received approximate camera bearing/elevation from ${packet.name || 'peer'}`);
+    toast('Shared AR direction received · approximate alignment only');
+  } else if(packet.type === 'ping' && pinSight2.connected) {
+    p2Send({type:'pong', pingId:packet.pingId, sentAt:packet.sentAt, to:packet.sender}, true);
+  } else if(packet.type === 'pong' && packet.to === pinSight2.peerId && Number.isFinite(packet.sentAt)) {
+    p2('roundTripLabel').textContent = `${Math.round(performance.now() - packet.sentAt)} ms`;
+  } else if(packet.type === 'hello') {
+    p2Log(`${packet.name || 'Peer'} joined room as Observer ${packet.role || '?'}`);
+  }
+}
+function p2RawSend(packet) {
+  if(pinSight2.transport === 'local' && pinSight2.localBus) {
+    pinSight2.localBus.postMessage({...packet, sender:pinSight2.peerId, name:p2('peerName').value.trim() || 'Observer', role:pinSight2.role, transport:'BroadcastChannel'}); return true;
+  }
+  if(pinSight2.transport === 'supabase' && pinSight2.cloudChannel) {
+    pinSight2.cloudChannel.send({type:'broadcast', event:'p2-message', payload:{...packet, sender:pinSight2.peerId, name:p2('peerName').value.trim() || 'Observer', role:pinSight2.role, transport:'Supabase Realtime'}}).catch(err=>p2Log(`Send failed: ${err.message || err}`,'bad'));
+    return true;
+  }
+  return false;
+}
+function p2Send(packet, allowDisconnected=false) {
+  if(!allowDisconnected && !pinSight2.connected) return false;
+  return p2RawSend(packet);
+}
+function publishSharedPin() {
+  if(!pinSight2.connected) return;
+  if(!state.pinned) return;
+  const point = {x:targetPoint.x, y:targetPoint.y, z:targetPoint.z};
+  p2Send({type:'pin', point, simulation:{distanceM:Number($('distance').value), yawDeg:Number($('yawA').value), pitchDeg:Number($('pitchA').value)}, createdAt:new Date().toISOString()});
+  p2Log(`Broadcast shared marker · scene coordinate (${point.x.toFixed(2)}, ${point.y.toFixed(2)}, ${point.z.toFixed(2)})`);
+}
+function publishClearPin() { if(pinSight2.connected) { p2Send({type:'clear', createdAt:new Date().toISOString()}); p2Log('Broadcast marker clear'); } }
+async function p2JoinRoom() {
+  stopP2Transport();
+  pinSight2.room = normalizeP2Room(p2('roomCode').value); p2('roomCode').value = pinSight2.room;
+  pinSight2.role = p2('peerRole').value;
+  p2('roomStatusCode').textContent = pinSight2.room;
+  const mode = p2('shareMode').value;
+  p2Status('Connecting…', 'warn');
+  try {
+    if(mode === 'local') {
+      if(!('BroadcastChannel' in window)) throw new Error('BroadcastChannel is not supported in this browser.');
+      pinSight2.localBus = new BroadcastChannel('pinsight-room:' + pinSight2.room);
+      pinSight2.localBus.onmessage = ev => p2HandlePacket(ev.data);
+      pinSight2.transport = 'local'; pinSight2.connected = true; pinSight2.peers = 1;
+      p2('peerCount').textContent = '1+ (local presence not authoritative)';
+      p2Status('Connected locally · same browser/origin tabs only', 'good');
+      p2Log(`Connected to local room ${pinSight2.room} as Observer ${pinSight2.role}`);
+      p2RawSend({type:'hello'});
+      // BroadcastChannel has no presence service: a light ping informs local tabs.
+      pinSight2.pingTimer = setInterval(() => {if(pinSight2.connected) p2RawSend({type:'ping', pingId:String(Date.now()), sentAt:performance.now()});}, 5000);
+    } else {
+      const url = p2('supabaseUrl').value.trim();
+      const key = p2('supabaseKey').value.trim();
+      if(!url || !key) throw new Error('Enter the Supabase project URL and public/publishable key first.');
+      if(!/^https:\/\//i.test(url)) throw new Error('Project URL should start with https://.');
+      const mod = await import('https://esm.sh/@supabase/supabase-js@2');
+      pinSight2.supabase = mod.createClient(url, key, {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+      const topic = 'pinsight-' + pinSight2.room.toLowerCase();
+      pinSight2.cloudChannel = pinSight2.supabase.channel(topic, {config:{broadcast:{self:false},presence:{key:pinSight2.peerId}}});
+      pinSight2.cloudChannel.on('broadcast', {event:'p2-message'}, ({payload}) => p2HandlePacket(payload));
+      pinSight2.cloudChannel.on('presence', {event:'sync'}, () => {
+        const presence = pinSight2.cloudChannel.presenceState();
+        const count = Object.values(presence).reduce((sum, list)=>sum+(Array.isArray(list)?list.length:0),0);
+        pinSight2.peers = count; p2('peerCount').textContent = String(count);
+      });
+      await new Promise((resolve, reject) => {
+        let settled=false;
+        const timeout=setTimeout(()=>{if(!settled){settled=true;reject(new Error('Realtime connection timed out. Check URL, key and project Realtime settings.'));}},12000);
+        pinSight2.cloudChannel.subscribe(status => {
+          if(status === 'SUBSCRIBED' && !settled){settled=true;clearTimeout(timeout);resolve(status);}
+          else if((status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') && !settled){settled=true;clearTimeout(timeout);reject(new Error('Realtime channel status: '+status));}
+        });
+      });
+      await pinSight2.cloudChannel.track({name:p2('peerName').value.trim()||'Observer',role:pinSight2.role,joined_at:new Date().toISOString()});
+      pinSight2.transport = 'supabase'; pinSight2.connected = true;
+      p2Status('Connected online · Supabase Realtime', 'good');
+      p2Log(`Connected online room ${pinSight2.room} as Observer ${pinSight2.role}`);
+      p2RawSend({type:'hello'});
+      pinSight2.pingTimer = setInterval(() => {if(pinSight2.connected){pinSight2.lastPingAt=performance.now();p2RawSend({type:'ping',pingId:String(Date.now()),sentAt:pinSight2.lastPingAt});}}, 7000);
+    }
+  } catch(err) {
+    stopP2Transport(); p2Status(`Connection failed · ${err.message || err}`, 'bad'); p2Log(`Connection failed: ${err.message || err}`, 'bad'); toast('Room connection failed · see session telemetry');
+  }
+  p2('roomTransportLabel').textContent = pinSight2.transport.toUpperCase();
+  p2('researchNetworkState').textContent = pinSight2.connected ? pinSight2.transport.toUpperCase() : 'DISCONNECTED';
+}
+p2('joinRoomBtn').addEventListener('click', p2JoinRoom);
+p2('leaveRoomBtn').addEventListener('click', () => {stopP2Transport();p2Log('Disconnected from room');});
+p2('copyRoomBtn').addEventListener('click', async () => { const code=normalizeP2Room(p2('roomCode').value); try{await navigator.clipboard.writeText(code);toast('Room code copied');}catch{toast('Room code: '+code);} });
+p2('sharePinBtn').addEventListener('click', () => {if(!state.pinned){toast('Pin an observation in the 3D scene first');return;}if(!pinSight2.connected){toast('Connect a room first');return;}publishSharedPin();p2('lastPacketLabel').textContent = new Date().toLocaleTimeString();toast('Shared marker sent');});
+p2('peerRole').addEventListener('change',()=>{pinSight2.role=p2('peerRole').value;if(pinSight2.connected){p2Log(`Role changed to Observer ${pinSight2.role}; reconnect to refresh presence`);}});
+// Existing simulation delivery also publishes a marker to the actual room, if connected.
+
+// Research math: seeded pseudo-randomness + symmetric uniform error assumptions.
+function makeSeededRng(seed) { let s = Math.abs(Math.trunc(Number(seed) || 1)) % 2147483647; if(s === 0) s=1; return () => {s = s * 16807 % 2147483647; return (s-1)/2147483646;}; }
+function percentile(sorted, p) { if(!sorted.length) return 0; const ix=(sorted.length-1)*p, lo=Math.floor(ix), hi=Math.ceil(ix); return sorted[lo] + (sorted[hi]-sorted[lo])*(ix-lo); }
+function simulateResearch({distanceM, samples, seed, yawMaxDeg, pitchMaxDeg, positionMaxM}) {
+  const rng=makeSeededRng(seed); const errors=[]; let sum=0,sumSq=0,max=0;
+  for(let i=0;i<samples;i++) {
+    const yaw=(rng()*2-1)*yawMaxDeg, pitch=(rng()*2-1)*pitchMaxDeg;
+    const x=distanceM*Math.tan(yaw*Math.PI/180)+(rng()*2-1)*positionMaxM;
+    const y=distanceM*Math.tan(pitch*Math.PI/180)+(rng()*2-1)*positionMaxM;
+    const e=Math.hypot(x,y); errors.push(e); sum+=e; sumSq+=e*e; if(e>max)max=e;
+  }
+  const sorted=[...errors].sort((a,b)=>a-b);
+  return {id:'RUN-'+String(pinSight2.runs.length+1).padStart(3,'0'), timestamp:new Date().toISOString(), distanceM, samples, seed:Number(seed), yawMaxDeg, pitchMaxDeg, positionMaxM, meanError:sum/samples, rmse:Math.sqrt(sumSq/samples), median:percentile(sorted,.5), p95:percentile(sorted,.95), maxError:max, errors};
+}
+function currentResearchConfig(overrides={}) {
+  const d=Math.max(10,Math.min(5000,Number(p2('mcDistance').value)||Number($('distance').value)||260));
+  return {distanceM:d, samples:Number(p2('mcSamples').value)||1000, seed:Number(p2('mcSeed').value)||1, yawMaxDeg:Number($('compassError').value)||0, pitchMaxDeg:Math.max(0,Math.min(15,Number(p2('mcPitchError').value)||0)), positionMaxM:Math.max(0,Number($('gpsError').value)||0), ...overrides};
+}
+function addResearchRun(run) { pinSight2.runs.push({...run,errors:undefined}); p2('sessionRunCount').textContent=String(pinSight2.runs.length); renderResearchTable(); }
+function fmtM(n) { return Number.isFinite(n) ? n.toFixed(3)+' m' : '—'; }
+function renderResearchTable() {
+  const body=p2('researchRows');
+  if(!pinSight2.runs.length){body.innerHTML='<tr><td colspan="8" style="text-align:center;color:#768b96">Run an experiment to populate this table.</td></tr>';return;}
+  body.innerHTML=pinSight2.runs.slice().reverse().map(r=>`<tr><td>${r.id}</td><td>${r.distanceM} m</td><td>${r.samples.toLocaleString()}</td><td>${r.meanError.toFixed(3)} m</td><td>${r.rmse.toFixed(3)} m</td><td>${r.p95.toFixed(3)} m</td><td>${r.maxError.toFixed(3)} m</td><td>${r.seed}</td></tr>`).join('');
+}
+function drawHistogram(errors) {
+  const c=p2('histCanvas');const ctx=c.getContext('2d');const w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#081117';ctx.fillRect(0,0,w,h);
+  if(!errors || !errors.length){ctx.fillStyle='#718691';ctx.font='13px monospace';ctx.fillText('Run an experiment to see the distribution',16,34);return;}
+  const bins=24,max=Math.max(...errors,0.001),counts=Array(bins).fill(0);for(const e of errors)counts[Math.min(bins-1,Math.floor(e/max*bins))]++;
+  const pad={l:35,r:8,t:12,b:27},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b,maxCount=Math.max(...counts,1);
+  ctx.strokeStyle='#203540';ctx.lineWidth=1;for(let i=0;i<=4;i++){const y=pad.t+ch*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();}
+  const barW=cw/bins;counts.forEach((n,i)=>{const bh=n/maxCount*ch;ctx.fillStyle='#54d8ac';ctx.fillRect(pad.l+i*barW+1,pad.t+ch-bh,Math.max(1,barW-2),bh);});
+  ctx.fillStyle='#91a6b0';ctx.font='10px monospace';ctx.fillText('0 m',pad.l,h-8);ctx.fillText(max.toFixed(1)+' m',w-58,h-8);ctx.save();ctx.translate(11,pad.t+ch/2);ctx.rotate(-Math.PI/2);ctx.fillText('samples',0,0);ctx.restore();
+}
+function runMonteCarlo(config=null, addToHistory=true) {
+  const cfg=config||currentResearchConfig();
+  const run=simulateResearch(cfg);
+  p2('mcMean').textContent=run.meanError.toFixed(3);p2('mcRmse').textContent=run.rmse.toFixed(3);p2('mcP95').textContent=run.p95.toFixed(3);p2('mcMax').textContent=run.maxError.toFixed(3);p2('mcCount').textContent=run.samples.toLocaleString();p2('mcSeedOut').textContent=String(run.seed);drawHistogram(run.errors);
+  if(addToHistory)addResearchRun(run);
+  state.log.unshift(`[${new Date().toLocaleTimeString('en-GB',{hour12:false})}] Monte Carlo run: ${run.samples} trials at ${run.distanceM} m, RMSE ${run.rmse.toFixed(3)} m`);state.log=state.log.slice(0,30);
+  logEvent(`Research ${run.id}: ${run.samples} trials · ${run.distanceM} m · RMSE ${run.rmse.toFixed(3)} m`);
+  return run;
+}
+p2('runMonteCarloBtn').addEventListener('click',()=>{const run=runMonteCarlo();toast(`Experiment complete · P95 ${run.p95.toFixed(2)} m`);});
+p2('runSuiteBtn').addEventListener('click',()=>{
+  const base=currentResearchConfig();const distances=[80,150,260,450,700];const all=[];
+  for(let i=0;i<distances.length;i++){const cfg={...base,distanceM:distances[i],samples:300,seed:base.seed+i*101};const run=simulateResearch(cfg);addResearchRun(run);all.push(run);}
+  const latest=all[all.length-1];p2('mcMean').textContent=latest.meanError.toFixed(3);p2('mcRmse').textContent=latest.rmse.toFixed(3);p2('mcP95').textContent=latest.p95.toFixed(3);p2('mcMax').textContent=latest.maxError.toFixed(3);p2('mcCount').textContent=latest.samples.toLocaleString();p2('mcSeedOut').textContent=String(latest.seed);drawHistogram(latest.errors);logEvent('Distance suite complete · 5 distances × 300 trials');toast('Distance suite finished · 5 runs recorded');
+});
+p2('resetResearchBtn').addEventListener('click',()=>{pinSight2.runs=[];p2('sessionRunCount').textContent='0';renderResearchTable();['mcMean','mcRmse','mcP95','mcMax','mcSeedOut'].forEach(id=>p2(id).textContent='—');p2('mcCount').textContent='0';drawHistogram([]);logEvent('Research run history cleared by user');});
+function downloadBlobP2(filename, content, type) { const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000); }
+function runRecords() { return pinSight2.runs.map(({errors,...rest})=>rest); }
+function csvEscape(v){const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function resultsCsv() {const rows=[['id','timestamp','distance_m','samples','seed','yaw_max_deg','pitch_max_deg','position_max_m','mean_radial_error_m','rmse_m','median_m','p95_m','max_error_m']];for(const r of pinSight2.runs)rows.push([r.id,r.timestamp,r.distanceM,r.samples,r.seed,r.yawMaxDeg,r.pitchMaxDeg,r.positionMaxM,r.meanError,r.rmse,r.median,r.p95,r.maxError]);return rows.map(r=>r.map(csvEscape).join(',')).join('\n');}
+p2('exportCsvBtn').addEventListener('click',()=>downloadBlobP2('pinsight-research-results.csv',resultsCsv(),'text/csv;charset=utf-8'));
+p2('exportJsonBtn').addEventListener('click',()=>downloadBlobP2('pinsight-research-results.json',JSON.stringify({schemaVersion:'2.0',exportedAt:new Date().toISOString(),model:'Independent symmetric uniform yaw, pitch, and position errors; radial error combines cross-track and vertical components.',runs:runRecords()},null,2),'application/json'));
+function technicalReport() {return `PINSIGHT 2.0 — TECHNICAL RESEARCH REPORT\nGenerated: ${new Date().toISOString()}\n\nPURPOSE\nSoftware prototype for shared landmark observations in outdoor learning/field-research scenarios. Not a navigation or safety-critical tool.\n\nMODEL ASSUMPTIONS\nYaw, pitch and horizontal/vertical position errors are sampled independently from symmetric uniform distributions. Cross-track error = distance * tan(yaw error) + horizontal position offset. Vertical error = distance * tan(pitch error) + vertical position offset. Radial error = sqrt(cross-track^2 + vertical^2).\n\nRUNS\n${resultsCsv()}\n\nSOFTWARE QA\n${JSON.stringify(pinSight2.qa,null,2)}\n\nDEVICE / TRANSPORT\nBrowser: ${navigator.userAgent}\nCamera API: ${!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)}\nDeviceOrientation API: ${'DeviceOrientationEvent' in window}\nWebXR API: ${!!navigator.xr}\nRealtime connected: ${pinSight2.connected}\nRealtime transport: ${pinSight2.transport}\n\nEVENTS\n${state.log.slice(0,30).join('\n')}\n${pinSight2.events.join('\n')}\n\nLIMITATIONS\nAll Monte Carlo values are generated from the stated model, not measured sensor performance. Scene coordinates are synthetic. Online room pins are demo 3D scene coordinates, not geographic coordinates. Camera overlay is an approximate direction reticle, not a world-locked AR anchor. No physical optics calibration or field validation has been completed.\n`;}
+p2('exportReportBtn').addEventListener('click',()=>downloadBlobP2('pinsight-technical-report.txt',technicalReport(),'text/plain;charset=utf-8'));
+p2('downloadEvidenceBtn').addEventListener('click',()=>downloadBlobP2('pinsight-research-bundle.json',JSON.stringify({schemaVersion:'2.0',project:'PinSight',exportedAt:new Date().toISOString(),browser:{userAgent:navigator.userAgent,camera:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),orientation:'DeviceOrientationEvent' in window,webxr:!!navigator.xr},multiplayer:{connected:pinSight2.connected,transport:pinSight2.transport,room:pinSight2.room,role:pinSight2.role,peers:pinSight2.peers},modelAssumptions:'Independent uniform yaw, pitch, and position errors. Synthetic geometry only.',runs:runRecords(),qa:pinSight2.qa,eventLog:{simulator:state.log,workbench:pinSight2.events}},null,2),'application/json'));
+p2('downloadQaBtn').addEventListener('click',()=>downloadBlobP2('pinsight-qa-results.json',JSON.stringify({generatedAt:new Date().toISOString(),tests:pinSight2.qa},null,2),'application/json'));
+
+// Camera overlay: user-initiated only; no frame leaves this page.
+function signedAngle(deg){return ((deg+540)%360)-180;}
+function showArValues() {
+  p2('arHeadingValue').textContent=pinSight2.heading==null?'—':pinSight2.heading.toFixed(1)+'°';
+  p2('arPitchValue').textContent=pinSight2.pitch==null?'—':pinSight2.pitch.toFixed(1)+'°';
+  p2('arTargetBearing').textContent=pinSight2.targetBearing==null?'—':pinSight2.targetBearing.toFixed(1)+'°';
+  const off=pinSight2.targetBearing==null||pinSight2.heading==null?null:signedAngle(pinSight2.targetBearing-pinSight2.heading);
+  p2('arOffsetValue').textContent=off==null?'—':off.toFixed(1)+'°';
+  p2('arHeadingStatus').textContent=pinSight2.heading==null?'HEADING —':`HDG ${pinSight2.heading.toFixed(1)}° · ${pinSight2.headingKind.toUpperCase()}`;
+  p2('arPoseStatus').textContent=pinSight2.orientationStarted?'SENSORS ACTIVE':'ORIENTATION UNAVAILABLE';
+  p2('arAimStatus').textContent=pinSight2.targetBearing==null?'NO LANDMARK LOCKED':'DIRECTION LOCKED · APPROX';
+  if(off!=null && pinSight2.targetPitch!=null && pinSight2.pitch!=null){
+    const x=(.5+off/pinSight2.arFovH)*100;
+    const y=(.5-(pinSight2.targetPitch-pinSight2.pitch)/pinSight2.arFovV)*100;
+    const inside=x>=0&&x<=100&&y>=0&&y<=100;
+    p2('arMarker').style.left=Math.max(0,Math.min(100,x))+'%';p2('arMarker').style.top=Math.max(0,Math.min(100,y))+'%';p2('arMarker').style.display=inside?'block':'none';
+  } else p2('arMarker').style.display='none';
+}
+function p2OrientationHandler(e) {
+  if(typeof e.webkitCompassHeading === 'number') {pinSight2.heading=e.webkitCompassHeading;pinSight2.headingKind='true-ish compass';}
+  else if(typeof e.alpha === 'number') {pinSight2.heading=(360-e.alpha+360)%360;pinSight2.headingKind='alpha approx';}
+  if(typeof e.beta === 'number') pinSight2.pitch=Math.max(-90,Math.min(90,-e.beta));
+  pinSight2.orientationStarted=true;showArValues();
+}
+async function startAr() {
+  try {
+    if('DeviceOrientationEvent' in window && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      const permission = await DeviceOrientationEvent.requestPermission();
+      if(permission !== 'granted') throw new Error('Orientation permission was not granted.');
+    }
+    if('DeviceOrientationEvent' in window && !pinSight2.orientationHandler) {
+      pinSight2.orientationHandler=p2OrientationHandler;
+      window.addEventListener('deviceorientation',pinSight2.orientationHandler,true);
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Camera API unavailable. Open via HTTPS or localhost on a supported browser.');
+    pinSight2.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    p2('arVideo').srcObject=pinSight2.stream;p2('arVideo').style.display='block';p2('cameraPlaceholder').style.display='none';await p2('arVideo').play();
+    p2('arCameraStatus').textContent='CAMERA ACTIVE';p2('cameraState').textContent='GRANTED / ACTIVE';
+    p2Log('Camera enabled by user; stream remains local to this page');checkArCapabilities(false);toast('Camera started · tap a landmark in the view');
+  } catch(err) {
+    p2('arCameraStatus').textContent='CAMERA NOT ACTIVE';p2('cameraState').textContent='UNAVAILABLE / DENIED';
+    p2Log(`Camera/AR start issue: ${err.message || err}`,'warn');toast(`Camera start failed: ${err.message || err}`);
+  }
+}
+function stopAr() {
+  if(pinSight2.stream){pinSight2.stream.getTracks().forEach(t=>t.stop());pinSight2.stream=null;}
+  p2('arVideo').srcObject=null;p2('arVideo').style.display='none';p2('cameraPlaceholder').style.display='grid';p2('arCameraStatus').textContent='CAMERA OFF';p2('cameraState').textContent='STOPPED';
+  if(pinSight2.orientationHandler){window.removeEventListener('deviceorientation',pinSight2.orientationHandler,true);pinSight2.orientationHandler=null;}
+  pinSight2.orientationStarted=false;showArValues();p2Log('Camera stopped and sensor listener removed');
+}
+p2('startArBtn').addEventListener('click',startAr);p2('stopArBtn').addEventListener('click',stopAr);
+p2('clearArAimBtn').addEventListener('click',()=>{pinSight2.targetBearing=null;pinSight2.targetPitch=null;showArValues();p2Log('Camera overlay landmark cleared');});
+p2('useArBearingBtn').addEventListener('click',()=>{if(pinSight2.heading==null){toast('Heading sensor is not available yet');return;}pinSight2.targetBearing=pinSight2.heading;pinSight2.targetPitch=pinSight2.pitch||0;showArValues();p2Log('Current approximate heading set as overlay reference');});
+p2('shareArAimBtn').addEventListener('click',()=>{
+  if(pinSight2.targetBearing==null || pinSight2.targetPitch==null){toast('Tap a landmark in the camera view first');return;}
+  if(!pinSight2.connected){toast('Connect a multiplayer room first');return;}
+  p2Send({type:'ar-bearing',targetBearing:pinSight2.targetBearing,targetPitch:pinSight2.targetPitch,fovH:pinSight2.arFovH,fovV:pinSight2.arFovV,createdAt:new Date().toISOString()});
+  p2Log(`Shared approximate AR direction · bearing ${pinSight2.targetBearing.toFixed(1)}° / elevation ${pinSight2.targetPitch.toFixed(1)}°`);toast('Approximate AR direction sent');
+});
+p2('arStage').addEventListener('click',e=>{
+  if(e.target.closest('button'))return;
+  const rect=p2('arStage').getBoundingClientRect();const px=(e.clientX-rect.left)/rect.width;const py=(e.clientY-rect.top)/rect.height;
+  const h=pinSight2.heading==null?0:pinSight2.heading;const pt=pinSight2.pitch==null?0:pinSight2.pitch;
+  pinSight2.targetBearing=(h+(px-.5)*pinSight2.arFovH+360)%360;pinSight2.targetPitch=pt+(.5-py)*pinSight2.arFovV;
+  showArValues();p2Log(`Camera view tapped; directional overlay reference stored at approximate bearing ${pinSight2.targetBearing.toFixed(1)}°`);toast('Landmark direction marked');
+});
+async function checkArCapabilities(renderLog=true) {
+  const rows=[];
+  const cam=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);rows.push(['Camera API',cam,cam?'available; permission required':'not available on this context']);
+  const orient='DeviceOrientationEvent' in window;rows.push(['Device orientation',orient,orient?'API exists; sensor data may still be absent':'API unavailable']);
+  let xr=false, detail='API unavailable';if(navigator.xr&&navigator.xr.isSessionSupported){try{xr=await navigator.xr.isSessionSupported('immersive-ar');detail=xr?'immersive-ar supported':'immersive-ar not supported on this browser/device';}catch{detail='support check failed';}}rows.push(['Immersive WebXR AR',xr,detail]);
+  p2('arCapabilityRows').innerHTML=rows.map(([name,ok,desc])=>`<div class="qa-row"><span>${name}<small style="display:block;color:#738894;margin-top:3px">${desc}</small></span><b class="${ok?'good-text':'warn-text'}">${ok?'AVAILABLE':'LIMITED'}</b></div>`).join('');
+  if(renderLog)p2Log('Browser camera/orientation/WebXR capability scan completed');return rows;
+}
+p2('checkArSupportBtn').addEventListener('click',()=>checkArCapabilities(true));
+
+// Deterministic QA and browser capability record.
+async function browserCapabilities(){return {userAgent:navigator.userAgent,platform:navigator.platform||'unknown',camera:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),orientation:'DeviceOrientationEvent' in window,webxr:!!navigator.xr,immersiveAr:!!(navigator.xr&&navigator.xr.isSessionSupported&&await navigator.xr.isSessionSupported('immersive-ar').catch(()=>false)),broadcastChannel:'BroadcastChannel' in window,webgl:!!document.createElement('canvas').getContext('webgl2')};}
+async function scanCapabilities() {
+  const caps=await browserCapabilities();p2('browserEngine').textContent=/Firefox/i.test(caps.userAgent)?'Firefox':/Edg/i.test(caps.userAgent)?'Edge':/Chrome/i.test(caps.userAgent)?'Chromium':/Safari/i.test(caps.userAgent)?'Safari':'Other';
+  const list=[['Camera API',caps.camera?'Available':'Unavailable'],['Device orientation',caps.orientation?'API exists':'Unavailable'],['Immersive WebXR AR',caps.immersiveAr?'Supported':'Unsupported'],['BroadcastChannel',caps.broadcastChannel?'Supported':'Unsupported'],['WebGL 2',caps.webgl?'Supported':'Unsupported']];
+  p2('qaResults').innerHTML=list.map(([k,v])=>`<div class="qa-row"><span>${k}</span><b class="${/Available|Supported|exists/.test(v)?'good-text':'warn-text'}">${v}</b></div>`).join('');
+  p2Log('Browser capability scan completed');return caps;
+}
+p2('runCapabilityBtn').addEventListener('click',scanCapabilities);
+p2('runQaBtn').addEventListener('click',()=>{
+  const seed=707,d=250;
+  const a=simulateResearch({distanceM:d,samples:500,seed,yawMaxDeg:0,pitchMaxDeg:0,positionMaxM:0});
+  const b=simulateResearch({distanceM:d,samples:500,seed,yawMaxDeg:1,pitchMaxDeg:1,positionMaxM:2});
+  const c=simulateResearch({distanceM:d,samples:500,seed,yawMaxDeg:1,pitchMaxDeg:1,positionMaxM:2});
+  const tests=[
+    {name:'Zero uncertainty produces zero radial error',pass:a.maxError===0,detail:`max=${a.maxError}`},
+    {name:'Error is always non-negative',pass:b.maxError>=0,detail:`max=${b.maxError.toFixed(4)} m`},
+    {name:'Percentile ordering median ≤ P95 ≤ max',pass:b.median<=b.p95+1e-12&&b.p95<=b.maxError+1e-12,detail:`${b.median.toFixed(3)} ≤ ${b.p95.toFixed(3)} ≤ ${b.maxError.toFixed(3)}`},
+    {name:'Fixed seed is repeatable',pass:Math.abs(b.rmse-c.rmse)<1e-12&&Math.abs(b.p95-c.p95)<1e-12,detail:`RMSE ${b.rmse.toFixed(6)} m in both runs`},
+    {name:'Room code sanitizer removes unsafe symbols',pass:normalizeP2Room(' pin sight / test! ')==='PINSIGHTTEST',detail:normalizeP2Room(' pin sight / test! ')},
+  ];
+  pinSight2.qa=tests.map(t=>({...t,checkedAt:new Date().toISOString()}));
+  p2('qaResults').innerHTML=tests.map(t=>`<div class="qa-row"><span>${t.name}<small style="display:block;color:#718693;margin-top:3px">${t.detail}</small></span><b class="${t.pass?'good-text':'bad-text'}">${t.pass?'PASS':'FAIL'}</b></div>`).join('');
+  p2Log(`Software QA complete · ${tests.filter(t=>t.pass).length}/${tests.length} passed`);toast(`${tests.filter(t=>t.pass).length}/${tests.length} software checks passed`);
+});
+
+// Keep the original simulation report event log in sync with the newer telemetry.
+const originalPinPoint = pinPoint;
+// pinPoint is a function declaration in this module; replace its call behaviour by
+// attaching after the existing simulation's async delivery as well as a manual send.
+// The extra delayed callback only triggers when the local simulator accepted the pin.
+$('pinBtn').addEventListener('click',()=>setTimeout(()=>{if(state.pinned&&state.synced)publishSharedPin();},Math.max(0,Number($('latency').value)+30)));
+$('clearBtn').addEventListener('click',()=>publishClearPin());
+function p2TickCounts(){p2('sessionEventCount').textContent=String(state.log.length+pinSight2.events.length);}
+// Initialise all module panels and checks.
+p2('roomCode').value='PINSIGHT-DEMO';p2('roomStatusCode').textContent='PINSIGHT-DEMO';drawHistogram([]);renderResearchTable();p2('browserEngine').textContent=/Firefox/i.test(navigator.userAgent)?'Firefox':/Edg/i.test(navigator.userAgent)?'Edge':/Chrome/i.test(navigator.userAgent)?'Chromium':/Safari/i.test(navigator.userAgent)?'Safari':'Other';
+checkArCapabilities(false);p2TickCounts();
+window.addEventListener('beforeunload',()=>{try{stopP2Transport();stopAr();}catch{}});
+
+</script>
+</body>
+</html>
