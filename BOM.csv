@@ -1,0 +1,9 @@
+﻿Item,Qty,Specification / purpose,Supplier,Unit price INR,Line total INR,Product link,Shipping INR,Status / notes
+Main controller development board,1,"ESP32-S3-WROOM-1 N16R8 development board, CH9102 USB-UART; headers may require soldering",KSP Electronics,885.00,885.00,https://kspelectronics.in/product-category/development-boards/?orderby=date,,Listing showed in stock; verify exact board variant and USB connector before ordering.
+Orientation sensor,1,BNO085 9-DOF IMU breakout; I2C/SPI orientation output,Robocraze,2089.00,2089.00,https://robocraze.com/products/bno085-9-dof-orientation-imu-sensor-fusion-nano-breakout-board,,Listing showed only 3 left when checked; check stock and delivery to your PIN code.
+Display,1,"0.96-inch 128x64 SSD1306 OLED, I2C",Compoden,240.00,240.00,https://compoden.com/products/096in-oled-display-128x64-i2cspi-for-arduino-raspberry-pi,,Price inclusive of taxes; verify the 4-pin I2C variant.
+Prototyping breadboard,1,MB102 830-point solderless breadboard,Compoden,210.00,210.00,https://compoden.com/blogs/guides/build-your-own-esp32-iot-starter-kit-what-you-actually-need-to-get-started,,Price shown in supplier's starter-kit listing; confirm standalone product price.
+Jumper wires,1,30-piece flexible breadboard jumper wire set,Robu.in,89.00,89.00,https://robu.in/product-category/dupont-cable/,,Category listing showed this set in stock; confirm exact item before checkout.
+SUBTOTAL,,,,,3513.00,,,Parts subtotal only; excludes shipping.
+SHIPPING,,,,,,,TBD,Obtain actual checkout shipping for each supplier and destination PIN code.
+GRAND TOTAL,,,,,,,TBD,Do not submit as final total until shipping is confirmed.
